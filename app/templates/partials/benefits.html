@@ -1,0 +1,17 @@
+<div id="benefits" class="stack--sm"{% if oob_benefits %} hx-swap-oob="outerHTML"{% endif %}>
+  {% if benefit_cards %}
+    <section class="card card--pad stack--sm" aria-labelledby="benefits-title">
+      <h2 class="card__title" id="benefits-title">Статистика в виде пользы</h2>
+      <div class="stack--sm">
+        {% for card in benefit_cards %}
+          <div class="card benefit-card">
+            <span class="benefit-card__icon" aria-hidden="true">{{ card.icon }}</span>
+            <span class="benefit-card__value">{{ card.value }}</span>
+            <p class="benefit-card__text">{{ card.text }}</p>
+            <span class="benefit-card__caption">{{ card.caption }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>

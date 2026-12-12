@@ -1,0 +1,40 @@
+# Git и локальное окружение
+.git
+.gitignore
+.venv
+venv
+env
+
+# Python-артефакты
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Локальные данные и секреты — в образ не попадают
+data
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Документация и служебные файлы репозитория
+README.md
+spec.md
+PLAN.md
+request.txt
+prompt_*.txt
+Dockerfile
+.dockerignore
+railway.json
+
+# ОС-мусор
+.DS_Store
+Thumbs.db
+*.log

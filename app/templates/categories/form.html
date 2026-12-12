@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Категории</p>
+    <h1 class="page-title">{{ "Новая категория" if is_new else "Редактировать категорию" }}</h1>
+    <p class="page-subtitle">{{ "Задайте название, иконку и цвет — категория сразу появится в трекере." if is_new else "Измените название, иконку или цвет. Привычки в категории сохранят свои собственные иконки и цвета." }}</p>
+  </div>
+</section>
+
+<div class="grid grid--2" style="align-items:start;">
+  <form
+    class="card card--pad"
+    method="post"
+    action="{{ '/categories' if is_new else '/categories/' ~ category.id }}"
+    data-dirty-guard
+    x-data="{ name: {{ form.name|tojson }}, icon: {{ form.icon|tojson }}, color: {{ form.color|tojson }} }"
+  >
+    <input type="hidden" name="next" value="{{ next_url }}">
+
+    {% if errors %}
+    <div class="alert alert--warning" role="alert" style="margin-bottom:16px;">
+      <span class="alert__icon" aria-hidden="true">!</span>
+      <div>Проверьте поля формы — есть ошибки.</div>
+    </div>
+    {% endif %}
+
+    <div class="field" style="margin-bottom:16px;">
+      <label class="label" for="category-name">Название <span class="req">*</span></label>
+      <input
+        class="input{% if errors.get('name') %} input--error{% endif %}"
+        id="category-name"
+        name="name"
+        type="text"
+        maxlength="40"
+        required
+        value="{{ form.name }}"
+        placeholder="Например, Здоровье"
+        x-model="name"
+        autocomplete="off"
+      >
+      {% if errors.get('name') %}
+      <p class="field__error">{{ errors.get('name') }}</p>
+      {% else %}
+      <p class="field__hint">От 1 до 40 символов.</p>
+      {% endif %}
+    </div>
+
+    <div class="field" style="margin-bottom:16px;">
+      <span class="label" id="icon-label">Иконка</span>
+      <div class="icon-picker" role="radiogroup" aria-labelledby="icon-label">
+        {% for icon in icons %}
+        <label class="icon-option" title="{{ icon }}">
+          <input
+            type="radio"
+            name="icon"
+            value="{{ icon }}"
+            {% if form.icon == icon %}checked{% endif %}
+            x-model="icon"
+          >
+          <span aria-hidden="true">{{ icon }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      {% if errors.get('icon') %}
+      <p class="field__error">{{ errors.get('icon') }}</p>
+      {% endif %}
+    </div>
+
+    <div class="field" style="margin-bottom:20px;">
+      <span class="label" id="color-label">Цвет</span>
+      <div class="swatches" role="radiogroup" aria-labelledby="color-label">
+        {% for color in colors %}
+        <label class="swatch" title="{{ color }}">
+          <input
+            type="radio"
+            name="color"
+            value="{{ color }}"
+            {% if form.color == color %}checked{% endif %}
+            x-model="color"
+          >
+          <span style="background: {{ color }};"></span>
+        </label>
+        {% endfor %}
+      </div>
+      {% if errors.get('color') %}
+      <p class="field__error">{{ errors.get('color') }}</p>
+      {% endif %}
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+      <button class="btn btn--primary" type="submit">{{ "Создать категорию" if is_new else "Сохранить" }}</button>
+      <a class="btn btn--ghost" href="{{ cancel_url }}">Отмена</a>
+    </div>
+  </form>
+
+  <aside class="preview-card">
+    <div class="card card--pad">
+      <div class="card__title" style="margin-bottom:14px;">Предпросмотр</div>
+      <div class="preview-habit">
+        <span class="preview-habit__icon" :style="'background:' + color + '1F; color:' + color" style="background: {{ form.color }}1F; color: {{ form.color }};">
+          <span x-text="icon">{{ form.icon }}</span>
+        </span>
+        <div style="min-width:0;">
+          <div class="preview-habit__title" x-text="name.trim() || 'Название категории'">{{ form.name or "Название категории" }}</div>
+          <div class="preview-habit__meta">Так плитка будет выглядеть в списке категорий</div>
+        </div>
+      </div>
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <div class="muted" style="font-size:12px; margin-bottom:8px;">Пример плитки</div>
+        <div class="card" style="padding:14px; box-shadow:none;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="width:44px; height:44px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; font-size:20px; flex:0 0 auto;" :style="'background:' + color + '1F; color:' + color" aria-hidden="true">
+              <span x-text="icon">{{ form.icon }}</span>
+            </span>
+            <div style="min-width:0;">
+              <div style="font-weight:700; font-size:15px; line-height:1.25; word-wrap:break-word;" x-text="name.trim() || 'Название категории'">{{ form.name or "Название категории" }}</div>
+              <div class="muted" style="font-size:13px; margin-top:2px;">0 привычек</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

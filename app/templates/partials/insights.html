@@ -1,0 +1,25 @@
+{% import "macros/icons.html" as ui %}
+<div id="insights" class="stack--sm"{% if oob_insights %} hx-swap-oob="outerHTML"{% endif %}>
+  {% if insights %}
+    <section class="card card--pad stack--sm" aria-labelledby="insights-title">
+      <h2 class="card__title" id="insights-title">Лучше, чем вчера</h2>
+      <div class="insights">
+        {% for line in insights %}
+          {% set kind = line.kind|default("info") %}
+          <div class="insight insight--{{ kind }}">
+            <span class="insight__icon" aria-hidden="true">
+              {% if kind == "fire" %}
+                {{ ui.icon("fire", 18) }}
+              {% elif kind == "success" %}
+                {{ ui.icon("check-circle", 18) }}
+              {% else %}
+                {{ ui.icon("trend", 18) }}
+              {% endif %}
+            </span>
+            <span>{{ line.text }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>

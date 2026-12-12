@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set page_title = "Страница не найдена" %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+  <p class="error-code" aria-hidden="true">404</p>
+  <h1 class="error-title" id="error-title">Страница не найдена</h1>
+  <p class="error-text">Похоже, такой страницы нет. Вернитесь в трекер.</p>
+  <div class="error-actions">
+    <a class="btn btn--primary" href="/">На главную</a>
+    <a class="btn btn--secondary" href="/today">В трекер</a>
+  </div>
+</section>
+{% endblock %}

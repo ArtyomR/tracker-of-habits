@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+{% import "macros/icons.html" as ui %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1 class="page-title">{{ "Новая привычка" if is_new else "Редактировать привычку" }}</h1>
+    <p class="page-subtitle">
+      {% if is_new %}
+      Название, иконка, расписание и цель. Например, 30 страниц в день.
+      {% else %}
+      Изменения не затронут историю отметок и дату создания привычки.
+      {% endif %}
+    </p>
+    {% if habit and habit.is_archived %}
+    <p style="margin-top:8px;"><span class="badge badge--warning">В архиве</span></p>
+    {% endif %}
+  </div>
+  <div class="page-actions">
+    <a class="btn btn--secondary" href="{{ cancel_url }}">Отмена</a>
+  </div>
+</section>
+
+<div class="calendar-layout" style="align-items:start;">
+  <form
+    class="card card--pad"
+    method="post"
+    action="{{ '/habits' if is_new else '/habits/' ~ habit.id }}"
+    data-dirty-guard
+    autocomplete="off"
+    x-data="habitForm()"
+  >
+    <input type="hidden" name="next" value="{{ next_url }}">
+
+    {% if errors %}
+    <div class="alert" role="alert" style="margin-bottom:16px;">
+      <span class="alert__icon" aria-hidden="true">{{ ui.icon("close", 18) }}</span>
+      <div><strong>Проверьте поля формы.</strong> Некоторые значения заполнены неверно — ошибки отмечены ниже.</div>
+    </div>
+    {% endif %}
+
+    {% if duplicate_name %}
+    <div class="alert alert--warning" role="status" style="margin-bottom:16px;">
+      <span class="alert__icon" aria-hidden="true">{{ ui.icon("sparkles", 18) }}</span>
+      <div><strong>Похоже, такая привычка уже есть.</strong> Названия могут повторяться, но проверьте, не дубль ли это.</div>
+    </div>
+    {% endif %}
+
+    <h2 class="card__title" style="margin-bottom:14px;">Основное</h2>
+
+    <div class="form-grid">
+      <div class="field span-2">
+        <label class="label" for="habit-name">Название <span class="label__optional">обязательно</span></label>
+        <input
+          class="input"
+          id="habit-name"
+          type="text"
+          name="name"
+          value="{{ form.name }}"
+          maxlength="80"
+          required
+          placeholder="Например, Чтение"
+          x-model="name"
+          {% if errors.get('name') %}aria-invalid="true" aria-describedby="habit-name-error"{% elif duplicate_name %}aria-describedby="habit-name-warning" style="border-color: var(--warning);"{% endif %}
+        >
+        {% if errors.get('name') %}
+        <span class="error-text" id="habit-name-error">{{ errors.get('name') }}</span>
+        {% elif duplicate_name %}
+        <span class="hint" id="habit-name-warning" style="color: var(--warning);">Привычка с таким названием уже есть — это не запрещено, но проверьте, не дубль ли это.</span>
+        {% else %}
+        <span class="hint">От 1 до 80 символов.</span>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label class="label" for="habit-category">Категория</label>
+        <select
+          class="select"
+          id="habit-category"
+          name="category_id"
+          {% if errors.get('category_id') %}aria-invalid="true" aria-describedby="habit-category-error"{% endif %}
+          @change="categoryText = $event.target.selectedOptions[0].text"
+        >
+          <option value="">Без категории</option>
+          {% for cat in categories %}
+          <option value="{{ cat.id }}"{% if form.category_id|string == cat.id|string %} selected{% endif %}>{{ cat.icon }} {{ cat.name }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.get('category_id') %}
+        <span class="error-text" id="habit-category-error">{{ errors.get('category_id') }}</span>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <span class="label">Напоминание</span>
+        <label class="switch">
+          <input type="checkbox" name="reminder_enabled" value="1" {% if form.reminder_time %}checked{% endif %} x-model="reminder">
+          <span class="switch__track" aria-hidden="true"></span>
+          <span class="small">Включить время</span>
+        </label>
+        <div x-show="reminder" style="margin-top:6px;">
+          <label class="sr-only" for="habit-reminder">Время напоминания</label>
+          <input
+            class="input"
+            id="habit-reminder"
+            type="time"
+            name="reminder_time"
+            value="{{ form.reminder_time }}"
+            :disabled="!reminder"
+            {% if errors.get('reminder_time') %}aria-invalid="true" aria-describedby="habit-reminder-error"{% endif %}
+          >
+          {% if errors.get('reminder_time') %}
+          <span class="error-text" id="habit-reminder-error">{{ errors.get('reminder_time') }}</span>
+          {% endif %}
+          <span class="hint">В демо уведомления не отправляются</span>
+        </div>
+      </div>
+
+      <div class="field span-2">
+        <span class="label" id="habit-icon-label">Иконка</span>
+        <div class="icon-picker" role="radiogroup" aria-labelledby="habit-icon-label">
+          {% for icon in icons %}
+          <label class="icon-option" title="{{ icon }}">
+            <input type="radio" name="icon" value="{{ icon }}" {% if form.icon == icon %}checked{% endif %} x-model="icon" aria-label="Иконка {{ icon }}"{% if errors.get('icon') %} aria-invalid="true" aria-describedby="habit-icon-error"{% endif %}>
+            <span aria-hidden="true">{{ icon }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% if errors.get('icon') %}
+        <span class="error-text" id="habit-icon-error">{{ errors.get('icon') }}</span>
+        {% endif %}
+      </div>
+
+      <div class="field span-2">
+        <span class="label" id="habit-color-label">Цвет</span>
+        <div class="swatches" role="radiogroup" aria-labelledby="habit-color-label">
+          {% for color in colors %}
+          <label class="swatch" title="{{ color }}">
+            <input type="radio" name="color" value="{{ color }}" {% if form.color|upper == color|upper %}checked{% endif %} x-model="color" aria-label="Цвет {{ color }}"{% if errors.get('color') %} aria-invalid="true" aria-describedby="habit-color-error"{% endif %}>
+            <span style="background: {{ color }};"></span>
+          </label>
+          {% endfor %}
+        </div>
+        {% if errors.get('color') %}
+        <span class="error-text" id="habit-color-error">{{ errors.get('color') }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="card__title" style="margin-bottom:14px;">Расписание</h2>
+
+    <div class="form-grid">
+      <div class="field span-2">
+        <span class="label" id="habit-schedule-label">Периодичность</span>
+        <div class="radio-cards" role="radiogroup" aria-labelledby="habit-schedule-label">
+          <label class="radio-card">
+            <input type="radio" name="schedule_type" value="daily" {% if form.schedule_type == 'daily' %}checked{% endif %} x-model="schedule"{% if errors.get('schedule_type') %} aria-invalid="true" aria-describedby="habit-schedule-error"{% endif %}>
+            <span>Ежедневно</span>
+            <small>Каждый день</small>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="schedule_type" value="weekdays" {% if form.schedule_type == 'weekdays' %}checked{% endif %} x-model="schedule"{% if errors.get('schedule_type') %} aria-invalid="true" aria-describedby="habit-schedule-error"{% endif %}>
+            <span>По дням недели</span>
+            <small>Только выбранные дни</small>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="schedule_type" value="times_per_week" {% if form.schedule_type == 'times_per_week' %}checked{% endif %} x-model="schedule"{% if errors.get('schedule_type') %} aria-invalid="true" aria-describedby="habit-schedule-error"{% endif %}>
+            <span>N раз в неделю</span>
+            <small>Гибкий график</small>
+          </label>
+        </div>
+        {% if errors.get('schedule_type') %}
+        <span class="error-text" id="habit-schedule-error">{{ errors.get('schedule_type') }}</span>
+        {% endif %}
+      </div>
+
+      <div class="field span-2" x-show="schedule === 'weekdays'">
+        <span class="label" id="habit-weekdays-label">Дни недели</span>
+        <div class="chips-select" role="group" aria-labelledby="habit-weekdays-label" {% if errors.get('weekdays') %}aria-describedby="habit-weekdays-error"{% endif %}>
+          {% for value, label in weekday_options %}
+          <label class="chip-toggle">
+            <input type="checkbox" name="weekdays" value="{{ value }}" {% if value in form.weekdays %}checked{% endif %} x-model="weekdays"{% if errors.get('weekdays') %} aria-invalid="true" aria-describedby="habit-weekdays-error"{% endif %}>
+            <span>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% if errors.get('weekdays') %}
+        <span class="error-text" id="habit-weekdays-error">{{ errors.get('weekdays') }}</span>
+        {% else %}
+        <span class="hint">Минимум один день. Неделя начинается с понедельника.</span>
+        {% endif %}
+      </div>
+
+      <div class="field" x-show="schedule === 'times_per_week'">
+        <span class="label" id="habit-times-label">Сколько раз в неделю</span>
+        <div class="stepper" data-stepper data-step="1" role="group" aria-labelledby="habit-times-label">
+          <button class="stepper__btn" type="button" data-step-dir="down" aria-label="Уменьшить количество">−</button>
+          <input
+            class="stepper__input"
+            type="number"
+            name="times_per_week"
+            min="1"
+            max="7"
+            step="1"
+            value="{{ form.times_per_week }}"
+            x-model.number="times"
+            aria-labelledby="habit-times-label"
+            {% if errors.get('times_per_week') %}aria-invalid="true" aria-describedby="habit-times-error"{% endif %}
+          >
+          <button class="stepper__btn" type="button" data-step-dir="up" aria-label="Увеличить количество">+</button>
+        </div>
+        {% if errors.get('times_per_week') %}
+        <span class="error-text" id="habit-times-error">{{ errors.get('times_per_week') }}</span>
+        {% else %}
+        <span class="hint">От 1 до 7. Привычка видна, пока недельная цель не набрана.</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="card__title" style="margin-bottom:14px;">Цель</h2>
+
+    <div class="form-grid">
+      <div class="field span-2">
+        <span class="label" id="habit-goal-label">Тип цели</span>
+        <div class="radio-cards" role="radiogroup" aria-labelledby="habit-goal-label" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <label class="radio-card">
+            <input type="radio" name="goal_type" value="binary" {% if form.goal_type == 'binary' %}checked{% endif %} x-model="goal"{% if errors.get('goal_type') %} aria-invalid="true" aria-describedby="habit-goal-error"{% endif %}>
+            <span>Просто отметить</span>
+            <small>Галочка «сделано»</small>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="goal_type" value="numeric" {% if form.goal_type == 'numeric' %}checked{% endif %} x-model="goal"{% if errors.get('goal_type') %} aria-invalid="true" aria-describedby="habit-goal-error"{% endif %}>
+            <span>С количеством</span>
+            <small>Например, 30 страниц</small>
+          </label>
+        </div>
+        {% if errors.get('goal_type') %}
+        <span class="error-text" id="habit-goal-error">{{ errors.get('goal_type') }}</span>
+        {% endif %}
+      </div>
+
+      <div class="field" x-show="goal === 'numeric'">
+        <label class="label" for="habit-target">Цель</label>
+        <input
+          class="input"
+          id="habit-target"
+          type="number"
+          name="target_value"
+          min="0.5"
+          step="0.5"
+          value="{{ form.target_value }}"
+          placeholder="Например, 30"
+          x-model="target"
+          {% if errors.get('target_value') %}aria-invalid="true" aria-describedby="habit-target-error"{% endif %}
+        >
+        {% if errors.get('target_value') %}
+        <span class="error-text" id="habit-target-error">{{ errors.get('target_value') }}</span>
+        {% else %}
+        <span class="hint">Больше 0, шаг 0,5.</span>
+        {% endif %}
+      </div>
+
+      <div class="field" x-show="goal === 'numeric'">
+        <label class="label" for="habit-unit">Единица</label>
+        <input
+          class="input"
+          id="habit-unit"
+          type="text"
+          name="unit"
+          value="{{ form.unit }}"
+          maxlength="20"
+          list="habit-unit-suggestions"
+          placeholder="страниц, стаканов, минут…"
+          x-model="unit"
+          {% if errors.get('unit') %}aria-invalid="true" aria-describedby="habit-unit-error"{% endif %}
+        >
+        <datalist id="habit-unit-suggestions">
+          {% for suggestion in unit_suggestions %}
+          <option value="{{ suggestion }}"></option>
+          {% endfor %}
+        </datalist>
+        {% if errors.get('unit') %}
+        <span class="error-text" id="habit-unit-error">{{ errors.get('unit') }}</span>
+        {% else %}
+        <span class="hint">1–20 символов, можно своё значение.</span>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <span class="label" id="habit-skips-label">Пропуски в месяц</span>
+        <div class="stepper" data-stepper data-step="1" role="group" aria-labelledby="habit-skips-label">
+          <button class="stepper__btn" type="button" data-step-dir="down" aria-label="Уменьшить лимит пропусков">−</button>
+          <input
+            class="stepper__input"
+            type="number"
+            name="monthly_skip_limit"
+            min="0"
+            max="31"
+            step="1"
+            value="{{ form.monthly_skip_limit }}"
+            aria-labelledby="habit-skips-label"
+            {% if errors.get('monthly_skip_limit') %}aria-invalid="true" aria-describedby="habit-skips-error"{% endif %}
+          >
+          <button class="stepper__btn" type="button" data-step-dir="up" aria-label="Увеличить лимит пропусков">+</button>
+        </div>
+        {% if errors.get('monthly_skip_limit') %}
+        <span class="error-text" id="habit-skips-error">{{ errors.get('monthly_skip_limit') }}</span>
+        {% else %}
+        <span class="hint">0 — без поблажек. Пропуски не прерывают серию.</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn btn--secondary" href="{{ cancel_url }}">Отмена</a>
+      <button class="btn btn--primary" type="submit">Сохранить</button>
+    </div>
+  </form>
+
+  <aside class="preview-card" aria-label="Предпросмотр привычки">
+    <div class="card card--pad">
+      <div class="card__title" style="margin-bottom:14px;">Предпросмотр</div>
+      <div class="preview-habit">
+        <span class="preview-habit__icon" :style="'background:' + color + '1F; color:' + color" style="background: {{ form.color }}1F; color: {{ form.color }};">
+          <span x-text="icon">{{ form.icon }}</span>
+        </span>
+        <div style="min-width:0;">
+          <div class="preview-habit__title" x-text="name.trim() || 'Название привычки'">{{ form.name or "Название привычки" }}</div>
+          <div class="preview-habit__meta" x-text="categoryText">{{ "Без категории" }}</div>
+        </div>
+      </div>
+
+      <div class="row row--wrap" style="gap:6px; margin-top:14px;">
+        <span class="chip" x-text="scheduleLabel()">{% if form.schedule_type == 'weekdays' %}По дням недели{% elif form.schedule_type == 'times_per_week' %}{{ form.times_per_week }} раз в неделю{% else %}Ежедневно{% endif %}</span>
+        <span class="chip" x-text="goalLabel()">{% if form.goal_type == 'numeric' %}{{ form.target_value }} {{ form.unit }}{% else %}Просто отметить{% endif %}</span>
+      </div>
+
+      <div class="row" style="gap:8px; align-items:center; margin-top:14px; color: var(--fire);">
+        <span style="font-size:28px; font-weight:750; line-height:1;">0</span>
+        {{ ui.icon("fire", 22) }}
+        <span class="small muted" x-text="schedule === 'times_per_week' ? 'недель подряд' : 'дней подряд'">дней подряд</span>
+      </div>
+
+      <div class="divider"></div>
+      <p class="caption muted">Так привычка будет выглядеть в списке и на экране «Сегодня».</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function habitForm() {
+    var state = {{ alpine|tojson }};
+    state.categoryText = state.categoryText || 'Без категории';
+
+    state.scheduleLabel = function () {
+      if (this.schedule === 'weekdays') {
+        return (this.weekdays && this.weekdays.length) ? 'По дням недели' : 'Выберите дни';
+      }
+      if (this.schedule === 'times_per_week') {
+        var n = Number(this.times) || 1;
+        var mod10 = n % 10;
+        var mod100 = n % 100;
+        var word = (mod10 === 1 && mod100 !== 11) ? 'раз'
+          : ((mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) ? 'раза' : 'раз');
+        return n + ' ' + word + ' в неделю';
+      }
+      return 'Ежедневно';
+    };
+
+    state.goalLabel = function () {
+      if (this.goal !== 'numeric') return 'Просто отметить';
+      var target = (this.target === null || this.target === undefined) ? '' : String(this.target).replace('.', ',');
+      var unit = this.unit ? String(this.unit).trim() : '';
+      if (!target && !unit) return 'С количеством';
+      return (target + ' ' + unit).trim();
+    };
+
+    return state;
+  }
+</script>
+{% endblock %}

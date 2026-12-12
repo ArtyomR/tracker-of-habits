@@ -1,0 +1,111 @@
+{% import "macros/icons.html" as ui %}
+<section class="card" aria-labelledby="day-panel-title">
+  <div class="card__head">
+    <div>
+      <h2 class="card__title" id="day-panel-title">{{ details.date|ru_date }}</h2>
+    </div>
+    {% if details.is_future %}
+      <span class="chip">Будущий день</span>
+    {% elif details.percent is not none %}
+      <span class="chip {% if details.percent == 100 %}chip--success{% else %}chip--primary{% endif %}">{{ details.percent }}%</span>
+    {% else %}
+      <span class="chip">—</span>
+    {% endif %}
+  </div>
+
+  <div class="card__body stack--sm">
+    <div class="row row--between row--wrap">
+      <span>Выполнено {{ details.done }} из {{ details.expected }}</span>
+      {% if details.skipped %}
+        <span class="chip chip--warning">{{ details.skipped }} {{ plural(details.skipped, "пропуск", "пропуска", "пропусков") }}</span>
+      {% endif %}
+    </div>
+
+    {% if details.is_future %}
+      <p class="small muted">Этот день ещё не наступил — отметки появятся, когда он начнётся.</p>
+    {% endif %}
+
+    {% if details.habits %}
+      <div class="day-panel__list">
+        {% for item in details.habits %}
+          <div class="habit-row row--wrap{% if item.done %} is-done{% elif item.skipped %} is-skipped{% endif %}">
+            <span class="habit-row__icon" style="background: {{ item.habit.soft_color }}; color: {{ item.habit.color }}" aria-hidden="true">{{ item.habit.icon }}</span>
+
+            <div class="habit-row__body">
+              <div class="habit-row__title">{{ item.habit.name }}</div>
+              <div class="habit-row__meta">
+                <span class="caption muted">{{ item.habit.schedule_label }}</span>
+                {% if item.habit.is_numeric %}
+                  <span class="caption muted">Цель: {{ item.habit.target_label }}</span>
+                {% endif %}
+                {% if item.done %}
+                  <span class="chip chip--success">{{ ui.icon("check", 12) }}Выполнено</span>
+                {% elif item.partial %}
+                  <span class="chip chip--warning">Частично: {{ item.value|num }} из {{ item.habit.target_label }}</span>
+                {% elif item.skipped %}
+                  <span class="chip">{{ ui.icon("skip", 12) }}Пропуск</span>
+                {% else %}
+                  <span class="chip">Не отмечено</span>
+                {% endif %}
+                {% if not details.is_future %}
+                  <span class="caption muted">Осталось {{ item.skips_left }} {{ plural(item.skips_left, "пропуск", "пропуска", "пропусков") }}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            {% if not details.is_future %}
+              <div class="habit-row__controls row--wrap">
+                {% if item.habit.is_numeric %}
+                  <form method="post" action="/completions/value" class="row row--wrap">
+                    <input type="hidden" name="habit_id" value="{{ item.habit.id }}">
+                    <input type="hidden" name="date" value="{{ details.date.isoformat() }}">
+                    <input type="hidden" name="view" value="calendar">
+                    <input type="hidden" name="next" value="{{ next_url }}">
+                    <div class="stepper" data-stepper>
+                      <button type="button" class="stepper__btn" data-step-dir="down" aria-label="Уменьшить значение">−</button>
+                      <input class="stepper__input" type="number" name="value" min="0" step="0.5" inputmode="decimal"
+                             value="{% if item.value is not none %}{{ '%g'|format(item.value) }}{% endif %}"
+                             aria-label="Значение для привычки {{ item.habit.name }}">
+                      <button type="button" class="stepper__btn" data-step-dir="up" aria-label="Увеличить значение">+</button>
+                    </div>
+                    <span class="target-caption">из {{ item.habit.target_label }}</span>
+                    <button type="submit" class="btn btn--sm btn--secondary">Сохранить</button>
+                  </form>
+                {% else %}
+                  <form method="post" action="/completions/toggle" class="row">
+                    <input type="hidden" name="habit_id" value="{{ item.habit.id }}">
+                    <input type="hidden" name="date" value="{{ details.date.isoformat() }}">
+                    <input type="hidden" name="view" value="calendar">
+                    <input type="hidden" name="next" value="{{ next_url }}">
+                    <label class="checkbox" title="{% if item.done %}Снять отметку{% else %}Отметить выполненной{% endif %}">
+                      <input type="checkbox"{% if item.done %} checked{% endif %}
+                             aria-label="{% if item.done %}Снять отметку «{{ item.habit.name }}»{% else %}Отметить «{{ item.habit.name }}» выполненной{% endif %}"
+                             onchange="this.form.submit()">
+                      <span class="checkbox__box">{{ ui.icon("check", 16) }}</span>
+                    </label>
+                    <button type="submit" class="sr-only">Сохранить отметку</button>
+                  </form>
+                {% endif %}
+
+                <form method="post" action="/completions/skip" class="row"{% if not item.skipped %} data-confirm="Поставить пропуск на {{ details.date|ru_short_date }}?"{% endif %}>
+                  <input type="hidden" name="habit_id" value="{{ item.habit.id }}">
+                  <input type="hidden" name="date" value="{{ details.date.isoformat() }}">
+                  <input type="hidden" name="view" value="calendar">
+                  <input type="hidden" name="next" value="{{ next_url }}">
+                  <button type="submit" class="btn btn--sm btn--ghost"{% if not item.can_skip %} disabled title="Лимит пропусков исчерпан"{% endif %}>
+                    {{ ui.icon("skip", 16) }}<span>{% if item.skipped %}Снять пропуск{% else %}Пропустить{% endif %}</span>
+                  </button>
+                </form>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="empty-state__icon" aria-hidden="true">📭</span>
+        <p class="empty-state__title">На этот день привычек нет</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

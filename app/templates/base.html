@@ -1,0 +1,154 @@
+{% import "macros/icons.html" as ui %}
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-nav="pwa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% if page_title %}{{ page_title }} · {{ app_title }}{% else %}{{ app_title }} — личный трекер привычек{% endif %}</title>
+  <meta name="description" content="{% block meta_description %}Личный трекер привычек: отмечайте выполнение, держите серию и видьте реальную пользу от каждого дня.{% endblock %}">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="color-scheme" content="light dark">
+  {% block og %}
+  <meta property="og:title" content="{{ app_title }}">
+  <meta property="og:description" content="Дисциплина начинается с одной привычки.">
+  <meta property="og:type" content="website">
+  {% if base_url %}<meta property="og:image" content="{{ base_url }}/static/img/og-image.svg">{% endif %}
+  {% endblock %}
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/img/icon-192.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script>
+    (function () {
+      try {
+        var storedTheme = localStorage.getItem('tracker-theme');
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = storedTheme || (systemDark ? 'dark' : 'light');
+        document.documentElement.dataset.nav = localStorage.getItem('tracker-nav') || 'pwa';
+      } catch (e) { /* приватный режим */ }
+    })();
+  </script>
+  <script src="/static/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="/static/css/app.css?v=4">
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/vendor/htmx.min.js" defer></script>
+  <script src="/static/vendor/alpine.min.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  {% block shell %}
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Основная навигация">
+      <div class="sidebar__head">
+        <a class="brand" href="/today" aria-label="{{ app_title }} — на главную трекера">
+          {{ ui.brand_mark(38) }}
+          <span class="brand__text">
+            <span class="brand__name">{{ app_title }}</span>
+            <span class="brand__caption">личный трекер</span>
+          </span>
+        </a>
+        <button class="btn btn--icon btn--ghost sidebar__close" type="button" data-drawer-close aria-label="Закрыть меню">
+          {{ ui.icon("close", 22) }}
+        </button>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Разделы">
+        {% for item in [
+          {"href": "/today", "icon": "today", "label": "Сегодня"},
+          {"href": "/habits", "icon": "habits", "label": "Привычки"},
+          {"href": "/categories", "icon": "categories", "label": "Категории"},
+          {"href": "/calendar", "icon": "calendar", "label": "Календарь"},
+          {"href": "/stats", "icon": "stats", "label": "Статистика"}
+        ] %}
+        {% set active = request.url.path == item.href or request.url.path.startswith(item.href ~ '/') %}
+        <a class="nav-link{% if active %} is-active{% endif %}" href="{{ item.href }}"{% if active %} aria-current="page"{% endif %}>
+          {{ ui.icon(item.icon, 20) }}<span>{{ item.label }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+
+      <a class="btn btn--primary sidebar__cta" href="/habits/new">
+        {{ ui.icon("plus", 18) }}<span>Новая привычка</span>
+      </a>
+
+      <div class="sidebar__footer">
+        <div class="nav-switch" role="group" aria-label="Вариант мобильной навигации">
+          <button type="button" class="nav-switch__btn" data-nav-set="pwa">PWA</button>
+          <button type="button" class="nav-switch__btn" data-nav-set="menu">Меню</button>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему">
+          <span class="theme-toggle__sun">{{ ui.icon("sun", 18) }}</span>
+          <span class="theme-toggle__moon">{{ ui.icon("moon", 18) }}</span>
+          <span class="theme-toggle__label">Тема</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" data-drawer-close hidden></div>
+
+    <div class="app-main">
+      <header class="mobile-header">
+        <button class="btn btn--icon btn--ghost mobile-header__burger" type="button" data-drawer-open aria-label="Открыть меню" aria-controls="app-sidebar" aria-expanded="false">
+          {{ ui.icon("menu", 24) }}
+        </button>
+        <a class="brand brand--compact" href="/today" aria-label="{{ app_title }}">
+          {{ ui.brand_mark(32) }}
+          <span class="brand__text"><span class="brand__name">{{ app_title }}</span></span>
+        </a>
+        <div class="mobile-header__spacer"></div>
+        <div class="nav-switch nav-switch--compact" role="group" aria-label="Вариант навигации">
+          <button type="button" class="nav-switch__btn" data-nav-set="pwa">PWA</button>
+          <button type="button" class="nav-switch__btn" data-nav-set="menu">Меню</button>
+        </div>
+        <button class="theme-toggle theme-toggle--icon" type="button" data-theme-toggle aria-label="Переключить тему">
+          <span class="theme-toggle__sun">{{ ui.icon("sun", 20) }}</span>
+          <span class="theme-toggle__moon">{{ ui.icon("moon", 20) }}</span>
+        </button>
+      </header>
+
+      <main class="page" id="main">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <span>{{ app_title }} · личный проект</span>
+        <span class="app-footer__dot">·</span>
+        <span>© {{ current_year }}</span>
+      </footer>
+    </div>
+
+    <a class="fab" href="/habits/new" aria-label="Добавить привычку">
+      {{ ui.icon("plus", 24) }}
+    </a>
+
+    <nav class="tabbar" aria-label="Мобильная навигация">
+      {% for item in [
+        {"href": "/today", "icon": "today", "label": "Сегодня"},
+        {"href": "/habits", "icon": "habits", "label": "Привычки"},
+        {"href": "/calendar", "icon": "calendar", "label": "Календарь"},
+        {"href": "/stats", "icon": "stats", "label": "Статистика"}
+      ] %}
+      {% set active = request.url.path == item.href or request.url.path.startswith(item.href ~ '/') %}
+      <a class="tabbar__link{% if active %} is-active{% endif %}" href="{{ item.href }}"{% if active %} aria-current="page"{% endif %}>
+        {{ ui.icon(item.icon, 22) }}<span>{{ item.label }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+  </div>
+  {% endblock %}
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true">
+    {% if toast %}
+    <div class="toast toast--{{ toast.kind|default('success') }}" data-autohide>
+      <span class="toast__text">{{ toast.message }}</span>
+      <button type="button" class="toast__close" data-toast-close aria-label="Закрыть">×</button>
+    </div>
+    {% endif %}
+  </div>
+
+  {% block modals %}{% endblock %}
+
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/*.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
+.env
+.DS_Store
+Thumbs.db
+
+# Рабочие материалы заказа — не публикуются
+request.txt
+prompt_spec.txt
+prompt_questions.txt

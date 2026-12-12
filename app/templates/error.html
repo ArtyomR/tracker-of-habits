@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% set status = status_code|default(500) %}
+{% set page_title = "Ошибка " ~ status %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+  <p class="error-code" aria-hidden="true">{{ status }}</p>
+  <h1 class="error-title" id="error-title">Что-то пошло не так</h1>
+  <p class="error-text">Попробуйте обновить страницу.</p>
+  <div class="error-actions">
+    <a class="btn btn--primary" href="/">На главную</a>
+    <a class="btn btn--secondary" href="/today">В трекер</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% import "macros/icons.html" as ui %}
+{% set page_title = "Календарь" %}
+
+{% macro cell_content(cell) -%}
+  <span class="calendar-cell__num">{{ cell.day }}</span>
+  {% if cell.in_month and cell.expected %}
+  <span class="calendar-cell__ratio">{{ cell.done }}/{{ cell.expected }}</span>
+  {% endif %}
+  {% if cell.has_skip %}
+  <span class="calendar-cell__mark" title="Пропуск" aria-label="Пропуск">●</span>
+  {% endif %}
+{%- endmacro %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Календарь</h1>
+    <p class="page-subtitle">Теплокарта выполнения: нажмите на день, чтобы посмотреть и исправить отметки.</p>
+  </div>
+</div>
+
+<div class="calendar-layout">
+  <div class="stack">
+    <section class="card card--pad stack--sm" aria-labelledby="calendar-month-title">
+      <div class="calendar-toolbar">
+        <div class="row">
+          <a class="btn btn--icon btn--ghost" href="{{ prev_month_url }}" aria-label="Предыдущий месяц" title="Предыдущий месяц">
+            {{ ui.icon("chevron-left", 20) }}
+          </a>
+          <h2 class="calendar-month" id="calendar-month-title">{{ calendar.label }}</h2>
+          <a class="btn btn--icon btn--ghost" href="{{ next_month_url }}" aria-label="Следующий месяц" title="Следующий месяц">
+            {{ ui.icon("chevron-right", 20) }}
+          </a>
+        </div>
+        <a class="btn btn--sm btn--secondary" href="/calendar">Сегодня</a>
+      </div>
+
+      <div class="calendar-weekdays" aria-hidden="true">
+        {% for weekday in weekdays %}<span>{{ weekday }}</span>{% endfor %}
+      </div>
+
+      <div class="calendar-grid" role="group" aria-label="Дни месяца {{ calendar.label }}">
+        {% for week in calendar.weeks %}
+          {% for cell in week %}
+            {% set cell_class = "calendar-cell level-" ~ cell.level
+              ~ (" is-outside" if not cell.in_month else "")
+              ~ (" is-future" if cell.is_future else "")
+              ~ (" is-today" if cell.is_today else "")
+              ~ (" is-selected" if cell.date == selected else "") %}
+            {% set cell_label = cell.date|ru_date
+              ~ (": выполнено " ~ cell.done ~ " из " ~ cell.expected if cell.expected else "")
+              ~ (", есть пропуск" if cell.has_skip else "")
+              ~ (", будущий день" if cell.is_future else "") %}
+            {% if cell.is_future %}
+              <div class="{{ cell_class }}" aria-disabled="true" title="Будущий день — отметки недоступны">
+                {{ cell_content(cell) }}
+              </div>
+            {% elif cell.in_month %}
+              <a class="{{ cell_class }}" href="/calendar?month={{ month_key }}&date={{ cell.date.isoformat() }}"
+                 hx-get="/calendar/day?date={{ cell.date.isoformat() }}&month={{ month_key }}"
+                 hx-target="#calendar-panel" hx-swap="innerHTML"
+                 hx-push-url="/calendar?month={{ month_key }}&date={{ cell.date.isoformat() }}"
+                 aria-label="{{ cell_label }}"{% if cell.is_today %} aria-current="date"{% endif %}>
+                {{ cell_content(cell) }}
+              </a>
+            {% else %}
+              <a class="{{ cell_class }}" href="/calendar?month={{ cell.date.strftime('%Y-%m') }}&date={{ cell.date.isoformat() }}"
+                 aria-label="{{ cell_label }}">
+                {{ cell_content(cell) }}
+              </a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+
+      <div class="heatmap-legend" aria-label="Легенда теплокарты: доля выполненных привычек">
+        {% set legend = [
+          {"label": "0", "level": 0},
+          {"label": "1–33%", "level": 1},
+          {"label": "34–66%", "level": 2},
+          {"label": "67–99%", "level": 3},
+          {"label": "100%", "level": 4}
+        ] %}
+        {% for item in legend %}
+          <span class="nowrap">
+            <span class="heatmap-legend__cell heatmap-cell level-{{ item.level }}" aria-hidden="true"></span>
+            {{ item.label }}
+          </span>
+        {% endfor %}
+      </div>
+
+      {% if calendar.empty %}
+      <div class="empty-state">
+        <span class="empty-state__icon" aria-hidden="true">🗓️</span>
+        <p class="empty-state__title">Пока нет данных за этот месяц</p>
+        <p class="empty-state__text">Отметьте привычки сегодня — и на теплокарте появятся первые цвета.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="card card--pad summary-card" aria-labelledby="calendar-summary-title">
+      <h2 class="card__title" id="calendar-summary-title">Сводка за месяц</h2>
+      <div class="row row--between row--wrap">
+        <div>
+          <div class="day-progress__value">
+            {% if calendar.summary.percent is not none %}{{ calendar.summary.percent }}<small>%</small>{% else %}—{% endif %}
+          </div>
+          <div class="caption muted">процент выполнения</div>
+        </div>
+        <div>
+          <div class="day-progress__value">{{ calendar.summary.done }}<small> из {{ calendar.summary.expected }}</small></div>
+          <div class="caption muted">выполнено из запланированных</div>
+        </div>
+        <div>
+          <div class="day-progress__value">{{ calendar.summary.skipped }}</div>
+          <div class="caption muted">пропусков использовано</div>
+        </div>
+      </div>
+      <p class="small muted">
+        Выполнено {{ calendar.summary.done }} из {{ calendar.summary.expected }} запланированных отметок.
+        {% if calendar.summary.percent is none %}
+          Пока нечего сравнивать — в этом месяце ещё нет запланированных дней.
+        {% endif %}
+      </p>
+    </section>
+  </div>
+
+  <div class="calendar-panel" id="calendar-panel">
+    {% include "partials/calendar_panel.html" %}
+  </div>
+</div>
+{% endblock %}

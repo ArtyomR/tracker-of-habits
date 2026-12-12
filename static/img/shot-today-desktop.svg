@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="Экран Сегодня на десктопе">
+  <defs>
+    <style>
+      .t { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    </style>
+    <linearGradient id="prog" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4F46E5"/>
+      <stop offset="100%" style="stop-color:#818CF8"/>
+    </linearGradient>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#101828" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadowLg" x="-2%" y="-3%" width="104%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#101828" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="760" rx="24" fill="#F6F7FB"/>
+  <rect x="1" y="1" width="1198" height="758" rx="23" fill="none" stroke="#E5E7EB"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="220" height="760" rx="24" fill="#FFFFFF"/>
+  <rect x="220" y="0" width="1" height="760" fill="#E5E7EB"/>
+  <!-- fix corner overlap -->
+  <rect x="196" y="0" width="24" height="24" fill="#FFFFFF"/>
+  <rect x="196" y="736" width="24" height="24" fill="#FFFFFF"/>
+
+  <!-- Brand -->
+  <rect x="24" y="28" width="36" height="36" rx="10" fill="#EEF2FF"/>
+  <path d="M35 47.2l4.2 4.2L49 40.5" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="70" y="44" class="t" font-size="15" font-weight="700" fill="#111827">Трекер привычек</text>
+  <text x="70" y="58" class="t" font-size="9" font-weight="500" fill="#6B7280" letter-spacing="1.2">ЛИЧНЫЙ ТРЕКЕР</text>
+
+  <!-- Nav items -->
+  <rect x="16" y="100" width="188" height="44" rx="10" fill="#EEF2FF"/>
+  <circle cx="38" cy="122" r="7" fill="none" stroke="#4F46E5" stroke-width="1.6"/>
+  <circle cx="38" cy="122" r="2.5" fill="#4F46E5"/>
+  <text x="58" y="127" class="t" font-size="14" font-weight="600" fill="#4F46E5">Сегодня</text>
+
+  <g fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="34,164 37,167 44,160"/>
+    <path d="M47 162v7a2 2 0 0 1-2 2H31a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9"/>
+  </g>
+  <text x="58" y="171" class="t" font-size="14" font-weight="500" fill="#6B7280">Привычки</text>
+
+  <g fill="none" stroke="#6B7280" stroke-width="1.6">
+    <rect x="30" y="202" width="6" height="6" rx="1.2"/>
+    <rect x="40" y="202" width="6" height="6" rx="1.2"/>
+    <rect x="30" y="212" width="6" height="6" rx="1.2"/>
+    <rect x="40" y="212" width="6" height="6" rx="1.2"/>
+  </g>
+  <text x="58" y="215" class="t" font-size="14" font-weight="500" fill="#6B7280">Категории</text>
+
+  <g fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round">
+    <rect x="29" y="248" width="18" height="16" rx="2"/>
+    <path d="M34 246v4M42 246v4M29 254h18"/>
+  </g>
+  <text x="58" y="259" class="t" font-size="14" font-weight="500" fill="#6B7280">Календарь</text>
+
+  <g fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round">
+    <path d="M32 306v-8M38 306v-16M44 306v-10"/>
+  </g>
+  <text x="58" y="303" class="t" font-size="14" font-weight="500" fill="#6B7280">Статистика</text>
+
+  <!-- New habit button -->
+  <rect x="20" y="350" width="180" height="44" rx="10" fill="#4F46E5"/>
+  <path d="M40 372h10M45 367v10" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="62" y="377" class="t" font-size="14" font-weight="600" fill="#FFFFFF">Новая привычка</text>
+
+  <!-- Sidebar footer -->
+  <line x1="20" y1="690" x2="200" y2="690" stroke="#E5E7EB"/>
+  <rect x="20" y="706" width="180" height="38" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <circle cx="40" cy="725" r="5" fill="none" stroke="#6B7280" stroke-width="1.5"/>
+  <path d="M40 717v2M40 731v2M32 725h2M46 725h2" stroke="#6B7280" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="58" y="729" class="t" font-size="13" font-weight="500" fill="#6B7280">Тема</text>
+
+  <!-- Main content -->
+  <!-- Greeting -->
+  <text x="260" y="62" class="t" font-size="32" font-weight="700" fill="#111827">Добрый день!</text>
+  <text x="260" y="88" class="t" font-size="15" fill="#6B7280">Суббота, 12 декабря 2026</text>
+
+  <!-- Date nav pill -->
+  <rect x="860" y="40" width="300" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <path d="M886 62l-6 0M883 58l-4 4 4 4" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="960" y="67" class="t" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">12 декабря</text>
+  <path d="M1034 62l6 0M1037 58l4 4-4 4" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="1068" y="48" width="76" height="28" rx="8" fill="#EEF2FF"/>
+  <text x="1106" y="67" class="t" font-size="12" font-weight="600" fill="#4F46E5" text-anchor="middle">Сегодня</text>
+
+  <!-- Left column: habits -->
+  <text x="260" y="140" class="t" font-size="18" font-weight="700" fill="#111827">Привычки на сегодня</text>
+  <text x="260" y="160" class="t" font-size="13" fill="#6B7280">3 из 7 выполнено</text>
+
+  <!-- Habit rows -->
+  <!-- Row 1 done -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="178" width="560" height="68" rx="14" fill="#ECFDF5" stroke="#BBF7D0"/>
+  </g>
+  <rect x="276" y="192" width="40" height="40" rx="12" fill="#EEF2FF"/>
+  <text x="296" y="218" class="t" font-size="20" text-anchor="middle">📚</text>
+  <text x="328" y="206" class="t" font-size="15" font-weight="600" fill="#6B7280">Чтение</text>
+  <text x="328" y="226" class="t" font-size="12" fill="#6B7280">30 страниц · 🔥 8 дней подряд</text>
+  <rect x="768" y="196" width="32" height="32" rx="9" fill="#16A34A"/>
+  <path d="M777 212l4 4 10-10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Row 2 numeric partial -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="256" width="560" height="68" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <rect x="276" y="270" width="40" height="40" rx="12" fill="#ECFEFF"/>
+  <text x="296" y="296" class="t" font-size="20" text-anchor="middle">💧</text>
+  <text x="328" y="284" class="t" font-size="15" font-weight="600" fill="#111827">Вода</text>
+  <text x="328" y="304" class="t" font-size="12" fill="#6B7280">6 из 9 стаканов · 🔥 12 дней</text>
+  <rect x="706" y="273" width="94" height="34" rx="10" fill="#EEF2FF"/>
+  <text x="753" y="295" class="t" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="middle">6 / 9</text>
+
+  <!-- Row 3 not done -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="334" width="560" height="68" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <rect x="276" y="348" width="40" height="40" rx="12" fill="#FFF7ED"/>
+  <text x="296" y="374" class="t" font-size="20" text-anchor="middle">🏃</text>
+  <text x="328" y="362" class="t" font-size="15" font-weight="600" fill="#111827">Зарядка</text>
+  <text x="328" y="382" class="t" font-size="12" fill="#6B7280">Пн, Ср, Пт</text>
+  <rect x="768" y="352" width="32" height="32" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+
+  <!-- Row 4 done -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="412" width="560" height="68" rx="14" fill="#ECFDF5" stroke="#BBF7D0"/>
+  </g>
+  <rect x="276" y="426" width="40" height="40" rx="12" fill="#F5F3FF"/>
+  <text x="296" y="452" class="t" font-size="20" text-anchor="middle">🧘</text>
+  <text x="328" y="440" class="t" font-size="15" font-weight="600" fill="#6B7280">Медитация</text>
+  <text x="328" y="460" class="t" font-size="12" fill="#6B7280">Ежедневно · 🔥 5 дней</text>
+  <rect x="768" y="430" width="32" height="32" rx="9" fill="#16A34A"/>
+  <path d="M777 446l4 4 10-10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Row 5 not done -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="490" width="560" height="68" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <rect x="276" y="504" width="40" height="40" rx="12" fill="#ECFDF5"/>
+  <text x="296" y="530" class="t" font-size="20" text-anchor="middle">🌿</text>
+  <text x="328" y="518" class="t" font-size="15" font-weight="600" fill="#111827">Без соцсетей</text>
+  <text x="328" y="538" class="t" font-size="12" fill="#6B7280">45 минут в день</text>
+  <rect x="768" y="508" width="32" height="32" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+
+  <!-- Row 6 done -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="568" width="560" height="68" rx="14" fill="#ECFDF5" stroke="#BBF7D0"/>
+  </g>
+  <rect x="276" y="582" width="40" height="40" rx="12" fill="#FFF1F2"/>
+  <text x="296" y="608" class="t" font-size="20" text-anchor="middle">📓</text>
+  <text x="328" y="596" class="t" font-size="15" font-weight="600" fill="#6B7280">Дневник</text>
+  <text x="328" y="616" class="t" font-size="12" fill="#6B7280">Ежедневно · 🔥 30 дней подряд</text>
+  <rect x="768" y="586" width="32" height="32" rx="9" fill="#16A34A"/>
+  <path d="M777 602l4 4 10-10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Row 7 not done -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="646" width="560" height="68" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <rect x="276" y="660" width="40" height="40" rx="12" fill="#F8FAFC"/>
+  <text x="296" y="686" class="t" font-size="20" text-anchor="middle">😴</text>
+  <text x="328" y="674" class="t" font-size="15" font-weight="600" fill="#111827">Сон 8 часов</text>
+  <text x="328" y="694" class="t" font-size="12" fill="#6B7280">8 часов · ежедневно</text>
+  <rect x="768" y="664" width="32" height="32" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+
+  <!-- Right column -->
+  <!-- Progress card -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="130" width="310" height="170" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="874" y="162" class="t" font-size="15" font-weight="700" fill="#111827">Прогресс дня</text>
+  <text x="1136" y="162" class="t" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="end">43%</text>
+  <text x="874" y="206" class="t" font-size="40" font-weight="750" fill="#111827">3</text>
+  <text x="902" y="206" class="t" font-size="18" font-weight="500" fill="#6B7280"> из 7</text>
+  <text x="874" y="228" class="t" font-size="13" fill="#6B7280">привычек выполнено</text>
+  <rect x="874" y="248" width="262" height="12" rx="6" fill="#F1F3F9"/>
+  <rect x="874" y="248" width="113" height="12" rx="6" fill="url(#prog)"/>
+  <text x="874" y="282" class="t" font-size="12" fill="#6B7280">Ещё немного — и день в плюсе.</text>
+
+  <!-- Insight card -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="320" width="310" height="130" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="874" y="352" class="t" font-size="15" font-weight="700" fill="#111827">Лучше, чем вчера</text>
+  <rect x="874" y="368" width="262" height="62" rx="10" fill="#FFFBEB"/>
+  <circle cx="894" cy="392" r="10" fill="#FEF3C7"/>
+  <text x="894" y="396" class="t" font-size="11" text-anchor="middle">💡</text>
+  <text x="912" y="390" class="t" font-size="12" fill="#92400E">Вчера вы сделали 5 из 7 привычек.</text>
+  <text x="912" y="408" class="t" font-size="12" fill="#92400E">Сегодня 3 из 7 — подтянитесь!</text>
+
+  <!-- Benefit card -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="470" width="310" height="150" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="874" y="502" class="t" font-size="15" font-weight="700" fill="#111827">Польза за месяц</text>
+  <rect x="874" y="518" width="126" height="84" rx="12" fill="#F6F7FB"/>
+  <text x="890" y="542" class="t" font-size="11" fill="#6B7280">📚 Чтение</text>
+  <text x="890" y="568" class="t" font-size="22" font-weight="750" fill="#111827">320</text>
+  <text x="890" y="586" class="t" font-size="11" fill="#6B7280">страниц ≈ 2 книги</text>
+
+  <rect x="1010" y="518" width="126" height="84" rx="12" fill="#F6F7FB"/>
+  <text x="1026" y="542" class="t" font-size="11" fill="#6B7280">💧 Вода</text>
+  <text x="1026" y="568" class="t" font-size="22" font-weight="750" fill="#111827">24 л</text>
+  <text x="1026" y="586" class="t" font-size="11" fill="#6B7280">за декабрь</text>
+
+  <!-- Bottom note -->
+  <text x="1005" y="736" class="t" font-size="11" fill="#9CA3AF" text-anchor="middle">Трекер привычек · экран «Сегодня»</text>
+</svg>

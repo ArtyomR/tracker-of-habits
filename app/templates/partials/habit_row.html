@@ -1,0 +1,103 @@
+{% import "macros/icons.html" as ui %}
+{% set habit = row.habit %}
+{% set row_class = "habit-row row--wrap"
+  ~ (" is-done" if row.done else "")
+  ~ (" is-skipped" if row.skipped else "") %}
+<div class="{{ row_class }}" id="habit-row-{{ habit.id }}" data-habit-id="{{ habit.id }}">
+  <span class="habit-row__icon" style="background: {{ habit.soft_color }}; color: {{ habit.color }};" aria-hidden="true">{{ habit.icon }}</span>
+
+  <div class="habit-row__body">
+    <div class="habit-row__title">{{ habit.name }}</div>
+    <div class="habit-row__meta">
+      <span class="caption muted">{{ habit.schedule_label }}</span>
+
+      {% if row.current_streak > 0 %}
+        <span class="chip chip--fire" title="{{ row.streak_text }}">🔥 {{ row.current_streak }}</span>
+      {% endif %}
+
+      {% if habit.schedule_type == "times_per_week" %}
+        <span class="chip">{{ row.week_done }}/{{ row.week_target }} на неделе</span>
+      {% endif %}
+
+      {% if row.done %}
+        <span class="chip chip--success">{{ ui.icon("check", 12) }}Выполнено</span>
+      {% elif row.partial %}
+        <span class="chip chip--warning">Частично: {{ row.value|num }} из {{ habit.target_label }}</span>
+      {% elif row.skipped %}
+        <span class="chip">{{ ui.icon("skip", 12) }}Пропуск</span>
+      {% else %}
+        <span class="chip">Не отмечено</span>
+      {% endif %}
+
+      <span class="caption muted">Осталось {{ row.skips_left }} {{ row.skips_word }} в этом месяце</span>
+    </div>
+  </div>
+
+  <div class="habit-row__controls row--wrap">
+    {% if habit.is_numeric %}
+      <form method="post" action="/completions/value" class="row row--wrap"
+            hx-post="/completions/value"
+            hx-target="#habit-row-{{ habit.id }}"
+            hx-swap="outerHTML"
+            hx-trigger="change">
+        <input type="hidden" name="habit_id" value="{{ habit.id }}">
+        <input type="hidden" name="date" value="{{ selected_day.isoformat() }}">
+        <input type="hidden" name="view" value="{{ view }}">
+        <input type="hidden" name="next" value="{{ current_url }}">
+        <div class="stepper" data-stepper>
+          <button type="button" class="stepper__btn" data-step-dir="down" aria-label="Уменьшить значение">−</button>
+          <input class="stepper__input" type="number" name="value" min="0" step="0.5" inputmode="decimal"
+                 value="{% if row.value is not none %}{{ '%g'|format(row.value) }}{% endif %}"
+                 aria-label="Значение для привычки {{ habit.name }}"
+                 onchange="if (!window.htmx) this.form.submit();">
+          <button type="button" class="stepper__btn" data-step-dir="up" aria-label="Увеличить значение">+</button>
+        </div>
+        <span class="target-caption">из {{ habit.target_label }}</span>
+        <button type="submit" class="btn btn--sm btn--secondary">Сохранить</button>
+      </form>
+    {% else %}
+      <form method="post" action="/completions/toggle" class="row"
+            hx-post="/completions/toggle"
+            hx-target="#habit-row-{{ habit.id }}"
+            hx-swap="outerHTML"
+            hx-trigger="change">
+        <input type="hidden" name="habit_id" value="{{ habit.id }}">
+        <input type="hidden" name="date" value="{{ selected_day.isoformat() }}">
+        <input type="hidden" name="view" value="{{ view }}">
+        <input type="hidden" name="next" value="{{ current_url }}">
+        <label class="checkbox" title="{% if row.done %}Снять отметку{% else %}Отметить выполненной{% endif %}">
+          <input type="checkbox"{% if row.done %} checked{% endif %}
+                 aria-label="{% if row.done %}Снять отметку «{{ habit.name }}»{% else %}Отметить «{{ habit.name }}» выполненной{% endif %}"
+                 onchange="if (!window.htmx) this.form.submit();">
+          <span class="checkbox__box">{{ ui.icon("check", 16) }}</span>
+        </label>
+        <button type="submit" class="sr-only">Сохранить отметку</button>
+      </form>
+    {% endif %}
+
+    <div class="menu habit-row__menu">
+      <button class="btn btn--ghost btn--icon" type="button" data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="Действия с привычкой {{ habit.name }}">
+        {{ ui.icon("dots", 20) }}
+      </button>
+      <div class="menu__panel" role="menu">
+        <a class="menu__item" role="menuitem" href="/habits/{{ habit.id }}/edit?next={{ current_url|urlencode }}">
+          {{ ui.icon("edit", 16) }}<span>Редактировать</span>
+        </a>
+        <form method="post" action="/completions/skip"
+              hx-post="/completions/skip"
+              hx-target="#habit-row-{{ habit.id }}"
+              hx-swap="outerHTML"
+              {% if not row.skipped %}data-confirm="Поставить пропуск на {{ selected_day|ru_short_date }}?"{% endif %}>
+          <input type="hidden" name="habit_id" value="{{ habit.id }}">
+          <input type="hidden" name="date" value="{{ selected_day.isoformat() }}">
+          <input type="hidden" name="view" value="{{ view }}">
+          <input type="hidden" name="next" value="{{ current_url }}">
+          <button class="menu__item" type="submit" role="menuitem"
+                  {% if not row.can_skip %}disabled title="Лимит пропусков исчерпан" aria-disabled="true"{% endif %}>
+            {{ ui.icon("skip", 16) }}<span>{% if row.skipped %}Снять пропуск{% else %}Пропустить{% endif %}</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

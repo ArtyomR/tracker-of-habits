@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% import "macros/icons.html" as ui %}
+
+{% block content %}
+<section class="page-header">
+  <div class="row" style="gap:12px; align-items:center; min-width:0;">
+    <a class="btn btn--icon btn--ghost" href="{{ back_url }}" aria-label="Назад к общей статистике" title="Назад к общей статистике">
+      {{ ui.icon("chevron-left", 20) }}
+    </a>
+    <span class="habit-row__icon" style="width:52px; height:52px; font-size:26px; background: {{ habit.color }}; color: #fff;" aria-hidden="true">{{ habit.icon }}</span>
+    <div style="min-width:0;">
+      <h1 class="page-title" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <span style="overflow-wrap:anywhere;">{{ habit.name }}</span>
+        {% if habit.is_archived %}
+        <span class="badge badge--warning">В архиве</span>
+        {% endif %}
+      </h1>
+      <p class="page-subtitle" style="margin-top:6px;">
+        {% if category %}
+        <span class="chip" style="background: {{ category.soft_color }}; color: {{ category.color }};">{{ category.icon }} {{ category.name }}</span>
+        {% else %}
+        <span class="chip">Без категории</span>
+        {% endif %}
+        <span class="chip">{{ habit.goal_label }}</span>
+        <span class="chip">{{ habit.schedule_label }}</span>
+      </p>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn--secondary" href="{{ edit_url }}">
+      {{ ui.icon("edit", 18) }}<span>Редактировать</span>
+    </a>
+  </div>
+</section>
+
+<section class="card card--pad" style="margin-bottom:16px;" aria-label="Период и режим статистики">
+  <div class="row row--between row--wrap" style="gap:12px;">
+    <div class="segmented" role="group" aria-label="Период статистики">
+      {% for value in periods %}
+      <a class="segmented__item{% if value == period %} is-active{% endif %}" style="min-height:44px;"
+         href="{{ period_urls[value] }}"{% if value == period %} aria-current="page"{% endif %}>{{ value }} дн.</a>
+      {% endfor %}
+    </div>
+    <div class="segmented" role="group" aria-label="Режим графика: дни или недели">
+      <a class="segmented__item{% if active_view == 'days' %} is-active{% endif %}" style="min-height:44px;"
+         href="{{ view_urls['days'] }}"{% if active_view == 'days' %} aria-current="page"{% endif %}>Дни</a>
+      <a class="segmented__item{% if active_view == 'weeks' %} is-active{% endif %}" style="min-height:44px;"
+         href="{{ view_urls['weeks'] }}"{% if active_view == 'weeks' %} aria-current="page"{% endif %}>Недели</a>
+    </div>
+  </div>
+</section>
+
+{% if stats.empty %}
+<div class="card">
+  <div class="empty-state">
+    <span class="empty-state__icon" aria-hidden="true">📊</span>
+    <p class="empty-state__title">Пока мало данных — отметьте несколько дней</p>
+    <p class="empty-state__text">Как только появятся первые отметки, здесь будут серии, проценты и график выполнения.</p>
+    <a class="btn btn--secondary" href="/today">К отметкам на сегодня</a>
+  </div>
+</div>
+{% else %}
+
+<div class="kpi-grid" style="margin-bottom:16px;" aria-label="Показатели привычки">
+  <div class="kpi kpi--fire">
+    <span class="kpi__label">Текущая серия</span>
+    <span class="kpi__value">{{ stats.current }}</span>
+    <span class="kpi__label">{% if stats.unit == 'weeks' %}{{ stats.current|plural('неделя','недели','недель') }}{% else %}{{ stats.current|plural('день','дня','дней') }}{% endif %} подряд</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi__label">Лучшая серия</span>
+    <span class="kpi__value">{{ stats.best }}</span>
+    <span class="kpi__label">{% if stats.unit == 'weeks' %}{{ stats.best|plural('неделя','недели','недель') }}{% else %}{{ stats.best|plural('день','дня','дней') }}{% endif %} за всю историю</span>
+  </div>
+  <div class="kpi kpi--accent">
+    <span class="kpi__label">Процент за {{ period }} {{ period|plural('день','дня','дней') }}</span>
+    <span class="kpi__value">{% if stats.period.percent is not none %}{{ stats.period.percent }}<small>%</small>{% else %}—{% endif %}</span>
+    <span class="kpi__label">выполнено {{ stats.period.done }} из {{ stats.period.expected }}</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi__label">Всего выполнено</span>
+    <span class="kpi__value">{{ stats.period.done }}</span>
+    <span class="kpi__label">Пропущено: {{ stats.period.skipped }} за {{ period }} {{ period|plural('день','дня','дней') }}</span>
+  </div>
+</div>
+
+<section class="card card--pad" style="margin-bottom:16px;" aria-labelledby="habit-chart-title">
+  <h2 class="card__title" id="habit-chart-title">
+    {% if active_view == 'weeks' %}
+    Выполнено по неделям
+    {% elif habit.goal_type == 'numeric' %}
+    Значения по дням и линия цели
+    {% else %}
+    Выполнение по дням
+    {% endif %}
+  </h2>
+  {% if active_view == 'days' and habit.goal_type != 'numeric' %}
+  <div class="chart-legend" style="margin:8px 0 4px;" aria-hidden="true">
+    <span class="chart-legend__item"><span class="chart-legend__dot" style="background: var(--success);"></span>Выполнено</span>
+    <span class="chart-legend__item"><span class="chart-legend__dot" style="background: var(--warning);"></span>Частично</span>
+    <span class="chart-legend__item"><span class="chart-legend__dot" style="background: var(--muted);"></span>Пропуск</span>
+    <span class="chart-legend__item"><span class="chart-legend__dot" style="background: var(--border);"></span>Не выполнено</span>
+  </div>
+  {% endif %}
+  <div class="chart-wrap" style="height:280px;">
+    <canvas id="habit-chart" role="img" aria-label="График выполнения привычки по {% if active_view == 'weeks' %}неделям{% else %}дням{% endif %}"></canvas>
+  </div>
+</section>
+
+<section class="card card--pad" style="margin-bottom:16px;" aria-labelledby="habit-weeks-title">
+  <h2 class="card__title" id="habit-weeks-title">По неделям</h2>
+  <table class="data-table data-table--cards">
+    <thead>
+      <tr>
+        <th scope="col">Неделя</th>
+        <th scope="col">Выполнено</th>
+        <th scope="col" class="is-num">Процент</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for week in stats.weeks %}
+      <tr>
+        <td data-label="Неделя">{{ week.label }}</td>
+        <td data-label="Выполнено">{{ week.done }} из {{ week.expected }}</td>
+        <td data-label="Процент" class="is-num">{% if week.percent is not none %}{{ week.percent }}%{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card card--pad" aria-labelledby="habit-skips-title">
+  <h2 class="card__title" id="habit-skips-title">Пропуски</h2>
+  <p style="margin:0 0 10px;">Использовано <strong>{{ stats.skips_used }}</strong> из <strong>{{ stats.skips_limit }}</strong> в этом месяце</p>
+  {% if stats.skips_limit and stats.skips_limit > 0 %}
+  {% set skip_pct = ((100 * stats.skips_used / stats.skips_limit) | round) | int %}
+  <div class="progress progress--sm" role="progressbar" aria-valuenow="{{ stats.skips_used }}" aria-valuemin="0" aria-valuemax="{{ stats.skips_limit }}" aria-label="Использовано пропусков в этом месяце">
+    <div class="progress__bar" style="width: {{ [skip_pct, 100] | min }}%;"></div>
+  </div>
+  {% else %}
+  <p class="small muted">Для этой привычки пропуски отключены.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if not stats.empty %}
+<script>
+(function () {
+  var canvas = document.getElementById('habit-chart');
+  if (!canvas || !window.Chart || !window.App) return;
+
+  var chartData = {{ chart | tojson }};
+  var view = {{ active_view | tojson }};
+  var goalType = {{ habit.goal_type | tojson }};
+  var chart = null;
+
+  function withAlpha(color, alpha) {
+    var m = /^#([0-9a-f]{6})$/i.exec(String(color || ''));
+    if (!m) return color;
+    var n = parseInt(m[1], 16);
+    return 'rgba(' + ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ', ' + alpha + ')';
+  }
+
+  function applyDefaults() {
+    var theme = App.chartTheme();
+    window.Chart.defaults.color = theme.muted;
+    window.Chart.defaults.borderColor = theme.border;
+    window.Chart.defaults.font.family = App.cssVar('--font') || 'Inter, system-ui, sans-serif';
+    window.Chart.defaults.font.size = 12;
+  }
+
+  function statusColor(status) {
+    var theme = App.chartTheme();
+    if (status === 'done') return theme.success;
+    if (status === 'partial') return theme.warning;
+    if (status === 'skipped') return theme.muted;
+    return theme.border;
+  }
+
+  function daysDatasets() {
+    var theme = App.chartTheme();
+    if (goalType === 'numeric') {
+      var values = chartData.days.values.map(function (v) {
+        return (v === null || v === undefined || v < 0) ? null : v;
+      });
+      var target = Number(chartData.days.target) || 0;
+      return [
+        {
+          type: 'bar',
+          label: 'Значение',
+          data: values,
+          backgroundColor: withAlpha(theme.primary, 0.8),
+          borderRadius: 6,
+          maxBarThickness: 28
+        },
+        {
+          type: 'line',
+          label: 'Цель',
+          data: chartData.days.labels.map(function () { return target; }),
+          borderColor: theme.success,
+          borderDash: [6, 4],
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+          tension: 0
+        }
+      ];
+    }
+    var mapping = { done: 1, partial: 0.5, skipped: 0.35, miss: 0 };
+    return [
+      {
+        type: 'bar',
+        label: 'Выполнение',
+        data: chartData.days.statuses.map(function (s) { return mapping[s] !== undefined ? mapping[s] : 0; }),
+        backgroundColor: chartData.days.statuses.map(statusColor),
+        borderRadius: 6,
+        maxBarThickness: 28
+      }
+    ];
+  }
+
+  function weeksDatasets() {
+    var theme = App.chartTheme();
+    return [
+      { label: 'Выполнено', data: chartData.weeks.done, backgroundColor: theme.success, borderRadius: 6, maxBarThickness: 36 },
+      { label: 'Ожидается', data: chartData.weeks.expected, backgroundColor: withAlpha(theme.primary, 0.35), borderRadius: 6, maxBarThickness: 36 }
+    ];
+  }
+
+  function buildChart() {
+    applyDefaults();
+    var theme = App.chartTheme();
+    var isWeeks = view === 'weeks';
+    var isBinaryDays = !isWeeks && goalType !== 'numeric';
+    chart = new window.Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: isWeeks ? chartData.weeks.labels : chartData.days.labels,
+        datasets: isWeeks ? weeksDatasets() : daysDatasets()
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { intersect: false, mode: 'index' },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { maxRotation: 45, autoSkip: true, maxTicksLimit: isWeeks ? 8 : 10 }
+          },
+          y: {
+            beginAtZero: true,
+            suggestedMax: isBinaryDays ? 1.2 : undefined,
+            ticks: { precision: isBinaryDays ? 0 : 1 }
+          }
+        },
+        plugins: {
+          legend: { display: !isBinaryDays, labels: { boxWidth: 10, boxHeight: 10 } },
+          tooltip: {
+            backgroundColor: theme.surface,
+            titleColor: theme.text,
+            bodyColor: theme.text,
+            borderColor: theme.border,
+            borderWidth: 1
+          }
+        }
+      }
+    });
+  }
+
+  document.addEventListener('themechange', function () {
+    if (chart) { chart.destroy(); chart = null; }
+    buildChart();
+  });
+
+  buildChart();
+})();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% import "macros/icons.html" as ui %}
+{% set page_title = "Сегодня" %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1 class="page-title">{{ greeting_text }}</h1>
+    <p class="page-subtitle">{{ date_label }}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn--primary" href="/habits/new">+ Привычка</a>
+  </div>
+</section>
+
+<div class="calendar-layout">
+  <div class="stack">
+    <section class="card card--pad" aria-label="Навигация по дням">
+      <div class="calendar-toolbar">
+        <div class="row">
+          <a class="btn btn--icon btn--ghost" href="{{ prev_url }}" aria-label="Предыдущий день" title="Предыдущий день">
+            {{ ui.icon("chevron-left", 20) }}
+          </a>
+          <h2 class="calendar-month">{{ date_label }}</h2>
+          {% if next_url %}
+            <a class="btn btn--icon btn--ghost" href="{{ next_url }}" aria-label="Следующий день" title="Следующий день">
+              {{ ui.icon("chevron-right", 20) }}
+            </a>
+          {% else %}
+            <span class="btn btn--icon btn--ghost" aria-disabled="true" title="Будущее недоступно">
+              {{ ui.icon("chevron-right", 20) }}
+            </span>
+          {% endif %}
+        </div>
+        <div class="row row--wrap" style="gap:8px;">
+          {% if is_past %}
+            <span class="badge badge--warning">Прошлый день</span>
+          {% endif %}
+          {% if is_today %}
+            <span class="btn btn--sm btn--secondary" aria-current="date">Сегодня</span>
+          {% else %}
+            <a class="btn btn--sm btn--secondary" href="/today">Сегодня</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    {% include "partials/day_progress.html" %}
+
+    <section class="card card--pad" aria-labelledby="today-habits-title">
+      <div class="row row--between row--wrap" style="gap:8px; margin-bottom:12px;">
+        <h2 class="card__title" id="today-habits-title">Привычки на день</h2>
+        {% if groups %}
+          <span class="caption muted">{{ groups|length }} {{ plural(groups|length, "категория", "категории", "категорий") }}</span>
+        {% endif %}
+      </div>
+
+      {% if no_habits_at_all %}
+        <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">🌱</span>
+          <p class="empty-state__title">Пока нет привычек. Добавьте первую — и начнём</p>
+          <a class="btn btn--primary" href="/habits/new">+ Привычка</a>
+        </div>
+      {% elif no_habits_for_day %}
+        <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">📭</span>
+          <p class="empty-state__title">На этот день привычек нет</p>
+          <p class="empty-state__text">Выберите другую дату или добавьте новую привычку.</p>
+        </div>
+      {% elif groups %}
+        <div class="stack--sm">
+          {% for group in groups %}
+            <section class="stack--sm" aria-label="Категория {{ group.name }}">
+              <div class="row row--between row--wrap" style="gap:8px;">
+                <h3 class="card__title" style="font-size:14px;">
+                  <span aria-hidden="true">{{ group.icon }}</span>
+                  <span style="color: {{ group.color }};">{{ group.name }}</span>
+                </h3>
+                <span class="caption muted">{{ group.rows|length }} {{ plural(group.rows|length, "привычка", "привычки", "привычек") }}</span>
+              </div>
+              <div class="habit-list">
+                {% for row in group.rows %}
+                  {% include "partials/habit_row.html" %}
+                {% endfor %}
+              </div>
+            </section>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">📭</span>
+          <p class="empty-state__title">На этот день привычек нет</p>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="stack">
+    {% if is_today %}
+      {% include "partials/insights.html" %}
+    {% endif %}
+    {% include "partials/benefits.html" %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="Экран статистики">
+  <defs>
+    <style>
+      .t { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    </style>
+    <linearGradient id="barG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#818CF8"/>
+      <stop offset="100%" style="stop-color:#4F46E5"/>
+    </linearGradient>
+    <filter id="sS" x="-2%" y="-3%" width="104%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#101828" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="760" rx="24" fill="#F6F7FB"/>
+  <rect x="1" y="1" width="1198" height="758" rx="23" fill="none" stroke="#E5E7EB"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="220" height="760" rx="24" fill="#FFFFFF"/>
+  <rect x="220" y="0" width="1" height="760" fill="#E5E7EB"/>
+  <rect x="196" y="0" width="24" height="24" fill="#FFFFFF"/>
+  <rect x="196" y="736" width="24" height="24" fill="#FFFFFF"/>
+
+  <!-- Brand -->
+  <rect x="24" y="28" width="36" height="36" rx="10" fill="#EEF2FF"/>
+  <path d="M35 47.2l4.2 4.2L49 40.5" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="70" y="44" class="t" font-size="15" font-weight="700" fill="#111827">Трекер привычек</text>
+  <text x="70" y="58" class="t" font-size="9" font-weight="500" fill="#6B7280" letter-spacing="1.2">ЛИЧНЫЙ ТРЕКЕР</text>
+
+  <!-- Nav -->
+  <g fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="122" r="7"/><circle cx="38" cy="122" r="2.5" fill="#6B7280" stroke="none"/>
+  </g>
+  <text x="58" y="127" class="t" font-size="14" font-weight="500" fill="#6B7280">Сегодня</text>
+
+  <g fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="34,164 37,167 44,160"/>
+    <path d="M47 162v7a2 2 0 0 1-2 2H31a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9"/>
+  </g>
+  <text x="58" y="171" class="t" font-size="14" font-weight="500" fill="#6B7280">Привычки</text>
+
+  <g fill="none" stroke="#6B7280" stroke-width="1.6">
+    <rect x="30" y="202" width="6" height="6" rx="1.2"/>
+    <rect x="40" y="202" width="6" height="6" rx="1.2"/>
+    <rect x="30" y="212" width="6" height="6" rx="1.2"/>
+    <rect x="40" y="212" width="6" height="6" rx="1.2"/>
+  </g>
+  <text x="58" y="215" class="t" font-size="14" font-weight="500" fill="#6B7280">Категории</text>
+
+  <g fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round">
+    <rect x="29" y="248" width="18" height="16" rx="2"/>
+    <path d="M34 246v4M42 246v4M29 254h18"/>
+  </g>
+  <text x="58" y="259" class="t" font-size="14" font-weight="500" fill="#6B7280">Календарь</text>
+
+  <!-- Active: Stats -->
+  <rect x="16" y="276" width="188" height="44" rx="10" fill="#EEF2FF"/>
+  <g fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round">
+    <path d="M32 306v-8M38 306v-16M44 306v-10"/>
+  </g>
+  <text x="58" y="303" class="t" font-size="14" font-weight="600" fill="#4F46E5">Статистика</text>
+
+  <rect x="20" y="350" width="180" height="44" rx="10" fill="#4F46E5"/>
+  <path d="M40 372h10M45 367v10" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="62" y="377" class="t" font-size="14" font-weight="600" fill="#FFFFFF">Новая привычка</text>
+
+  <!-- Main -->
+  <text x="260" y="62" class="t" font-size="32" font-weight="700" fill="#111827">Статистика</text>
+  <text x="260" y="88" class="t" font-size="15" fill="#6B7280">Общая картина за всё время и за последние 30 дней</text>
+
+  <!-- KPI cards -->
+  <g filter="url(#sS)">
+    <rect x="260" y="112" width="210" height="100" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="284" y="142" class="t" font-size="12" fill="#6B7280">Всего выполнено</text>
+  <text x="284" y="180" class="t" font-size="34" font-weight="750" fill="#111827">482</text>
+  <text x="284" y="198" class="t" font-size="11" fill="#16A34A">за всё время</text>
+
+  <g filter="url(#sS)">
+    <rect x="486" y="112" width="210" height="100" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="510" y="142" class="t" font-size="12" fill="#6B7280">Активных привычек</text>
+  <text x="510" y="180" class="t" font-size="34" font-weight="750" fill="#111827">9</text>
+  <text x="510" y="198" class="t" font-size="11" fill="#6B7280">сейчас в работе</text>
+
+  <g filter="url(#sS)">
+    <rect x="712" y="112" width="210" height="100" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="736" y="142" class="t" font-size="12" fill="#6B7280">Процент выполнения</text>
+  <text x="736" y="180" class="t" font-size="34" font-weight="750" fill="#4F46E5">84%</text>
+  <text x="736" y="198" class="t" font-size="11" fill="#6B7280">за последние 30 дней</text>
+
+  <g filter="url(#sS)">
+    <rect x="938" y="112" width="222" height="100" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="962" y="142" class="t" font-size="12" fill="#6B7280">Лучшая серия</text>
+  <text x="962" y="180" class="t" font-size="34" font-weight="750" fill="#F97316">30</text>
+  <text x="1010" y="180" class="t" font-size="16" font-weight="600" fill="#6B7280"> дней</text>
+  <text x="962" y="198" class="t" font-size="11" fill="#6B7280">🔥 Дневник</text>
+
+  <!-- Activity chart -->
+  <g filter="url(#sS)">
+    <rect x="260" y="236" width="560" height="300" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="284" y="270" class="t" font-size="16" font-weight="700" fill="#111827">Активность за 12 недель</text>
+  <text x="284" y="290" class="t" font-size="12" fill="#6B7280">Выполненные отметки по неделям</text>
+
+  <!-- Y axis labels / grid -->
+  <line x1="300" y1="320" x2="790" y2="320" stroke="#F1F3F9"/>
+  <line x1="300" y1="365" x2="790" y2="365" stroke="#F1F3F9"/>
+  <line x1="300" y1="410" x2="790" y2="410" stroke="#F1F3F9"/>
+  <line x1="300" y1="455" x2="790" y2="455" stroke="#F1F3F9"/>
+  <text x="288" y="324" class="t" font-size="10" fill="#9CA3AF" text-anchor="end">40</text>
+  <text x="288" y="369" class="t" font-size="10" fill="#9CA3AF" text-anchor="end">30</text>
+  <text x="288" y="414" class="t" font-size="10" fill="#9CA3AF" text-anchor="end">20</text>
+  <text x="288" y="459" class="t" font-size="10" fill="#9CA3AF" text-anchor="end">10</text>
+
+  <!-- Bars (12 weeks) -->
+  <g fill="url(#barG)">
+    <rect x="320" y="405" width="26" height="50" rx="6"/>
+    <rect x="358" y="388" width="26" height="67" rx="6"/>
+    <rect x="396" y="374" width="26" height="81" rx="6"/>
+    <rect x="434" y="392" width="26" height="63" rx="6"/>
+    <rect x="472" y="360" width="26" height="95" rx="6"/>
+    <rect x="510" y="346" width="26" height="109" rx="6"/>
+    <rect x="548" y="370" width="26" height="85" rx="6"/>
+    <rect x="586" y="338" width="26" height="117" rx="6"/>
+    <rect x="624" y="352" width="26" height="103" rx="6"/>
+    <rect x="662" y="330" width="26" height="125" rx="6"/>
+    <rect x="700" y="342" width="26" height="113" rx="6"/>
+    <rect x="738" y="324" width="26" height="131" rx="6"/>
+  </g>
+  <!-- X labels -->
+  <g class="t" font-size="10" fill="#9CA3AF" text-anchor="middle">
+    <text x="333" y="475">1</text><text x="371" y="475">2</text><text x="409" y="475">3</text><text x="447" y="475">4</text>
+    <text x="485" y="475">5</text><text x="523" y="475">6</text><text x="561" y="475">7</text><text x="599" y="475">8</text>
+    <text x="637" y="475">9</text><text x="675" y="475">10</text><text x="713" y="475">11</text><text x="751" y="475">12</text>
+  </g>
+  <text x="545" y="500" class="t" font-size="11" fill="#9CA3AF" text-anchor="middle">Недели</text>
+
+  <!-- Top habits -->
+  <g filter="url(#sS)">
+    <rect x="840" y="236" width="320" height="300" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="864" y="270" class="t" font-size="16" font-weight="700" fill="#111827">Самые успешные</text>
+  <text x="864" y="290" class="t" font-size="12" fill="#6B7280">Топ привычек за 30 дней</text>
+
+  <!-- Top 1 -->
+  <rect x="864" y="310" width="272" height="56" rx="12" fill="#F6F7FB"/>
+  <text x="884" y="338" class="t" font-size="18">📓</text>
+  <text x="912" y="334" class="t" font-size="14" font-weight="600" fill="#111827">Дневник</text>
+  <text x="912" y="352" class="t" font-size="11" fill="#6B7280">🔥 30 дней подряд</text>
+  <text x="1118" y="344" class="t" font-size="16" font-weight="750" fill="#16A34A" text-anchor="end">100%</text>
+
+  <!-- Top 2 -->
+  <rect x="864" y="374" width="272" height="56" rx="12" fill="#F6F7FB"/>
+  <text x="884" y="402" class="t" font-size="18">💧</text>
+  <text x="912" y="398" class="t" font-size="14" font-weight="600" fill="#111827">Вода</text>
+  <text x="912" y="416" class="t" font-size="11" fill="#6B7280">🔥 12 дней подряд</text>
+  <text x="1118" y="408" class="t" font-size="16" font-weight="750" fill="#4F46E5" text-anchor="end">93%</text>
+
+  <!-- Top 3 -->
+  <rect x="864" y="438" width="272" height="56" rx="12" fill="#F6F7FB"/>
+  <text x="884" y="466" class="t" font-size="18">📚</text>
+  <text x="912" y="462" class="t" font-size="14" font-weight="600" fill="#111827">Чтение</text>
+  <text x="912" y="480" class="t" font-size="11" fill="#6B7280">🔥 8 дней подряд</text>
+  <text x="1118" y="472" class="t" font-size="16" font-weight="750" fill="#4F46E5" text-anchor="end">87%</text>
+
+  <!-- Heatmap / 90 days -->
+  <g filter="url(#sS)">
+    <rect x="260" y="556" width="560" height="170" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="284" y="588" class="t" font-size="16" font-weight="700" fill="#111827">Теплокарта за 90 дней</text>
+  <text x="284" y="608" class="t" font-size="12" fill="#6B7280">Чем насыщеннее цвет — тем больше привычек выполнено</text>
+
+  <!-- Heatmap grid (13 cols x 5 rows = 65 cells, simplified) -->
+  <!-- Row 1 -->
+  <g>
+    <!-- generate-like manual grid -->
+    <rect x="284" y="626" width="18" height="18" rx="4" fill="#EEF2FF"/>
+    <rect x="306" y="626" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="328" y="626" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="350" y="626" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="372" y="626" width="18" height="18" rx="4" fill="#EEF2FF"/>
+    <rect x="394" y="626" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="416" y="626" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="438" y="626" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="460" y="626" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="482" y="626" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="504" y="626" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="526" y="626" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="548" y="626" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="570" y="626" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="592" y="626" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="614" y="626" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="636" y="626" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="658" y="626" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="680" y="626" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="702" y="626" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="724" y="626" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="746" y="626" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="768" y="626" width="18" height="18" rx="4" fill="#4F46E5"/>
+
+    <!-- Row 2 -->
+    <rect x="284" y="648" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="306" y="648" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="328" y="648" width="18" height="18" rx="4" fill="#EEF2FF"/>
+    <rect x="350" y="648" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="372" y="648" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="394" y="648" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="416" y="648" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="438" y="648" width="18" height="18" rx="4" fill="#EEF2FF"/>
+    <rect x="460" y="648" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="482" y="648" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="504" y="648" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="526" y="648" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="548" y="648" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="570" y="648" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="592" y="648" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="614" y="648" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="636" y="648" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="658" y="648" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="680" y="648" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="702" y="648" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="724" y="648" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="746" y="648" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="768" y="648" width="18" height="18" rx="4" fill="#A5B4FC"/>
+
+    <!-- Row 3 -->
+    <rect x="284" y="670" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="306" y="670" width="18" height="18" rx="4" fill="#EEF2FF"/>
+    <rect x="328" y="670" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="350" y="670" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="372" y="670" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="394" y="670" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="416" y="670" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="438" y="670" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="460" y="670" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="482" y="670" width="18" height="18" rx="4" fill="#EEF2FF"/>
+    <rect x="504" y="670" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="526" y="670" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="548" y="670" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="570" y="670" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="592" y="670" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="614" y="670" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="636" y="670" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="658" y="670" width="18" height="18" rx="4" fill="#818CF8"/>
+    <rect x="680" y="670" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="702" y="670" width="18" height="18" rx="4" fill="#C7D2FE"/>
+    <rect x="724" y="670" width="18" height="18" rx="4" fill="#A5B4FC"/>
+    <rect x="746" y="670" width="18" height="18" rx="4" fill="#4F46E5"/>
+    <rect x="768" y="670" width="18" height="18" rx="4" fill="#818CF8"/>
+  </g>
+
+  <!-- Legend -->
+  <text x="640" y="712" class="t" font-size="10" fill="#9CA3AF">Меньше</text>
+  <rect x="682" y="702" width="12" height="12" rx="3" fill="#EEF2FF"/>
+  <rect x="698" y="702" width="12" height="12" rx="3" fill="#C7D2FE"/>
+  <rect x="714" y="702" width="12" height="12" rx="3" fill="#A5B4FC"/>
+  <rect x="730" y="702" width="12" height="12" rx="3" fill="#818CF8"/>
+  <rect x="746" y="702" width="12" height="12" rx="3" fill="#4F46E5"/>
+  <text x="764" y="712" class="t" font-size="10" fill="#9CA3AF">Больше</text>
+
+  <!-- Best day card -->
+  <g filter="url(#sS)">
+    <rect x="840" y="556" width="320" height="170" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="864" y="588" class="t" font-size="16" font-weight="700" fill="#111827">Лучшие периоды</text>
+  <text x="864" y="626" class="t" font-size="12" fill="#6B7280">Лучший день</text>
+  <text x="1136" y="626" class="t" font-size="13" font-weight="600" fill="#111827" text-anchor="end">10 дек · 9 отметок</text>
+  <line x1="864" y1="642" x2="1136" y2="642" stroke="#F1F3F9"/>
+  <text x="864" y="666" class="t" font-size="12" fill="#6B7280">Лучшая неделя</text>
+  <text x="1136" y="666" class="t" font-size="13" font-weight="600" fill="#111827" text-anchor="end">1–7 дек · 54 отметки</text>
+  <line x1="864" y1="682" x2="1136" y2="682" stroke="#F1F3F9"/>
+  <text x="864" y="706" class="t" font-size="12" fill="#6B7280">Лучший месяц</text>
+  <text x="1136" y="706" class="t" font-size="13" font-weight="600" fill="#111827" text-anchor="end">Декабрь · 210 отметок</text>
+</svg>

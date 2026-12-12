@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% import "macros/icons.html" as ui %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1 class="page-title">Статистика</h1>
+    <p class="page-subtitle">Общая картина: прогресс за всё время, серии, рекорды и распределение по категориям.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn--secondary" href="/calendar">{{ ui.icon("calendar", 18) }}<span>Календарь</span></a>
+  </div>
+</section>
+
+<section class="kpi-grid" aria-label="Ключевые показатели">
+  <div class="card kpi kpi--accent">
+    <span class="kpi__value">{{ stats.total_done }}</span>
+    <span class="kpi__label">Всего выполнено</span>
+  </div>
+  <div class="card kpi">
+    <span class="kpi__value">{{ stats.active_habits }}</span>
+    <span class="kpi__label">Активных привычек</span>
+  </div>
+  <div class="card kpi">
+    <span class="kpi__value">{{ stats.active_days }}</span>
+    <span class="kpi__label">Активных дней</span>
+  </div>
+  <div class="card kpi">
+    <span class="kpi__value">{% if stats.percent is not none %}{{ stats.percent }}<small>%</small>{% else %}—{% endif %}</span>
+    <span class="kpi__label">Общий процент</span>
+  </div>
+  <div class="card kpi kpi--fire">
+    <span class="kpi__value">{{ stats.longest_streak }}<small>{{ stats.longest_streak|plural('день', 'дня', 'дней') }}</small></span>
+    <span class="kpi__label">Самая длинная серия</span>
+  </div>
+</section>
+
+{% if stats.empty %}
+<div class="card" style="margin-top:16px;">
+  <div class="empty-state">
+    <div class="empty-state__icon" aria-hidden="true">📊</div>
+    <div class="empty-state__title">Пока нет данных — отметьте первую привычку</div>
+    <p class="empty-state__text">Как только вы начнёте отмечать выполнение, здесь появятся топ привычек, рекорды, графики и теплокарта за 90 дней.</p>
+    <a class="btn btn--primary" href="/today">{{ ui.icon("arrow-right", 18) }}<span>Перейти к «Сегодня»</span></a>
+  </div>
+</div>
+{% else %}
+
+<section class="card card--pad" style="margin-top:16px;" aria-labelledby="top-habits-title">
+  <h2 class="card__title" id="top-habits-title">{{ ui.icon("sparkles", 18) }} Самые успешные привычки</h2>
+  <table class="data-table data-table--cards">
+    <thead>
+      <tr>
+        <th scope="col">Привычка</th>
+        <th scope="col">Процент за 30 дней</th>
+        <th scope="col" class="is-num">Серия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in range(3) %}
+      {% set item = stats.top_habits[i] if stats.top_habits|length > i else none %}
+      <tr>
+        {% if item %}
+        <td data-label="Привычка">
+          <a class="row" href="/stats/habits/{{ item.habit.id }}" style="gap:10px;">
+            <span class="habit-row__icon" style="width:40px; height:40px; background: {{ item.habit.soft_color }}; color: {{ item.habit.color }};" aria-hidden="true">{{ item.habit.icon }}</span>
+            <span style="font-weight:600; overflow-wrap:anywhere;">{{ item.habit.name }}</span>
+          </a>
+        </td>
+        <td data-label="Процент за 30 дней">{{ item.percent }}%</td>
+        <td data-label="Серия" class="is-num"><span class="chip chip--fire">🔥 {{ item.streak }}</span></td>
+        {% else %}
+        <td data-label="Привычка"><span class="muted">—</span></td>
+        <td data-label="Процент за 30 дней"><span class="muted">—</span></td>
+        <td data-label="Серия" class="is-num"><span class="muted">—</span></td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if stats.top_habits|length < 3 %}
+  <p class="small muted" style="margin-top:8px;">Меньше трёх привычек с историей от 7 дней — остальные места пока свободны.</p>
+  {% endif %}
+</section>
+
+<section class="card card--pad" style="margin-top:16px;" aria-labelledby="records-title">
+  <h2 class="card__title" id="records-title">{{ ui.icon("trend", 18) }} Лучшие результаты</h2>
+  <table class="data-table data-table--cards">
+    <thead>
+      <tr>
+        <th scope="col">Показатель</th>
+        <th scope="col">Дата / период</th>
+        <th scope="col" class="is-num">Выполнено</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Показатель">Лучший день</td>
+        <td data-label="Дата">
+          {% if stats.best_day %}{{ stats.best_day.date|ru_short_date }} {{ stats.best_day.date.year }}{% else %}<span class="muted">—</span>{% endif %}
+        </td>
+        <td data-label="Выполнено" class="is-num">
+          {% if stats.best_day %}{{ stats.best_day.count }} выполнено{% else %}<span class="muted">—</span>{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td data-label="Показатель">Лучшая неделя</td>
+        <td data-label="Дата">
+          {% if best_week_label %}{{ best_week_label }}{% else %}<span class="muted">—</span>{% endif %}
+        </td>
+        <td data-label="Выполнено" class="is-num">
+          {% if stats.best_week %}{{ stats.best_week.count }} выполнено{% else %}<span class="muted">—</span>{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td data-label="Показатель">Лучший месяц</td>
+        <td data-label="Дата">
+          {% if best_month_date %}{{ best_month_date|ru_month }}{% else %}<span class="muted">—</span>{% endif %}
+        </td>
+        <td data-label="Выполнено" class="is-num">
+          {% if stats.best_month %}{{ stats.best_month.count }} выполнено{% else %}<span class="muted">—</span>{% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="grid grid--2" style="margin-top:16px;">
+  <section class="card card--pad" aria-labelledby="activity-title">
+    <h2 class="card__title" id="activity-title">{{ ui.icon("stats", 18) }} Активность за 12 недель</h2>
+    <div class="chart-wrap">
+      <canvas id="chart-activity" aria-label="Столбчатая диаграмма активности за 12 недель" role="img"></canvas>
+    </div>
+  </section>
+
+  <section class="card card--pad" aria-labelledby="weekday-title">
+    <h2 class="card__title" id="weekday-title">{{ ui.icon("clock", 18) }} По дням недели</h2>
+    <div class="chart-wrap">
+      <canvas id="chart-weekday" aria-label="Столбчатая диаграмма выполнений по дням недели" role="img"></canvas>
+    </div>
+  </section>
+
+  <section class="card card--pad" aria-labelledby="category-title">
+    <h2 class="card__title" id="category-title">{{ ui.icon("categories", 18) }} По категориям (30 дней)</h2>
+    <div class="chart-wrap">
+      <canvas id="chart-category" aria-label="Кольцевая диаграмма выполнений по категориям" role="img"></canvas>
+    </div>
+    {% if not category_labels %}
+    <p class="small muted" style="margin-top:8px;">За последние 30 дней отметок пока не было.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card card--pad" style="margin-top:16px;" aria-labelledby="heatmap-title">
+  <h2 class="card__title" id="heatmap-title">{{ ui.icon("calendar", 18) }} Теплокарта за 90 дней</h2>
+  {% with cells = heatmap_cells %}{% include "partials/heatmap.html" %}{% endwith %}
+  <div class="heatmap-legend" aria-label="Легенда теплокарты: доля от самого активного дня">
+    {% set legend = [
+      {"label": "0", "level": 0},
+      {"label": "1–25%", "level": 1},
+      {"label": "26–50%", "level": 2},
+      {"label": "51–75%", "level": 3},
+      {"label": "76–100%", "level": 4}
+    ] %}
+    {% for item in legend %}
+    <span class="nowrap">
+      <span class="heatmap-legend__cell heatmap-cell level-{{ item.level }}" aria-hidden="true"></span>
+      {{ item.label }}
+    </span>
+    {% endfor %}
+  </div>
+</section>
+
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if not stats.empty %}
+<script>
+  (function () {
+    if (!window.Chart || !window.App) return;
+    var activityCanvas = document.getElementById('chart-activity');
+    var weekdayCanvas = document.getElementById('chart-weekday');
+    var categoryCanvas = document.getElementById('chart-category');
+    if (!activityCanvas && !weekdayCanvas && !categoryCanvas) return;
+
+    var activityLabels = {{ activity_labels|tojson }};
+    var activityCounts = {{ activity_counts|tojson }};
+    var weekdayLabels = {{ weekday_labels|tojson }};
+    var weekdayCounts = {{ weekday_counts|tojson }};
+    var categoryLabels = {{ category_labels|tojson }};
+    var categoryCounts = {{ category_counts|tojson }};
+    var categoryColors = {{ category_colors|tojson }};
+
+    var charts = [];
+
+    function buildCharts() {
+      charts.forEach(function (chart) { chart.destroy(); });
+      charts = [];
+
+      var theme = window.App.chartTheme();
+      window.Chart.defaults.color = theme.muted;
+      window.Chart.defaults.borderColor = theme.border;
+      window.Chart.defaults.font.family = window.App.cssVar('--font') || 'Inter, system-ui, sans-serif';
+      window.Chart.defaults.font.size = 12;
+
+      var barOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: theme.muted } },
+          y: {
+            beginAtZero: true,
+            ticks: { color: theme.muted, precision: 0 },
+            grid: { color: theme.border }
+          }
+        }
+      };
+
+      if (activityCanvas) {
+        charts.push(new Chart(activityCanvas, {
+          type: 'bar',
+          data: {
+            labels: activityLabels,
+            datasets: [{
+              label: 'Выполнено',
+              data: activityCounts,
+              backgroundColor: theme.primary,
+              borderRadius: 4,
+              maxBarThickness: 28
+            }]
+          },
+          options: barOptions
+        }));
+      }
+
+      if (weekdayCanvas) {
+        charts.push(new Chart(weekdayCanvas, {
+          type: 'bar',
+          data: {
+            labels: weekdayLabels,
+            datasets: [{
+              label: 'Выполнено',
+              data: weekdayCounts,
+              backgroundColor: theme.primary,
+              borderRadius: 4,
+              maxBarThickness: 28
+            }]
+          },
+          options: barOptions
+        }));
+      }
+
+      if (categoryCanvas && categoryCounts.length) {
+        charts.push(new Chart(categoryCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: categoryLabels,
+            datasets: [{
+              data: categoryCounts,
+              backgroundColor: categoryColors,
+              borderColor: theme.surface,
+              borderWidth: 2,
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: theme.muted, usePointStyle: true, boxWidth: 8, padding: 12 }
+              }
+            }
+          }
+        }));
+      }
+    }
+
+    buildCharts();
+    document.addEventListener('themechange', buildCharts);
+  })();
+</script>
+{% endif %}
+{% endblock %}

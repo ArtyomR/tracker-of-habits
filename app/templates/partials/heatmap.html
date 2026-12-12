@@ -1,0 +1,19 @@
+{# Переиспользуемая теплокарта (сетка Пн..Вс).
+   Ожидает в контексте:
+     cells — список {date, count, level} (level: 0..4);
+     today — date текущего дня (необязательно: для подсветки is-today).
+   Только сетка; легенда рендерится вызывающим шаблоном. #}
+{% set today_date = today if (today is defined and today is not callable) else none %}
+{% set pad = cells[0].date.weekday() if cells else 0 %}
+<div class="heatmap-grid" role="group"
+     aria-label="Теплокарта выполнений: {{ cells|length }} дней, понедельник — первый столбец">
+  {# Заглушки, чтобы первая ячейка попала в столбец понедельника. #}
+  {% for _ in range(pad) -%}
+  <div class="heatmap-cell level-0" style="opacity:.25;" aria-hidden="true"></div>
+  {%- endfor %}
+  {% for cell in cells -%}
+  {% set is_today = today_date is not none and cell.date == today_date %}
+  <div class="heatmap-cell level-{{ cell.level|default(0) }}{% if is_today %} is-today{% endif %}"
+       {% if is_today %}aria-current="date" {% endif %}title="{{ cell.date.strftime('%d.%m') }} — {{ cell.count }} выполнено"></div>
+  {%- endfor %}
+</div>

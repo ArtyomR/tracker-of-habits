@@ -1,0 +1,19 @@
+{% include "partials/habit_row.html" %}
+{% include "partials/day_progress.html" %}
+{% if oob_insights %}{% include "partials/insights.html" %}{% endif %}
+{% if oob_benefits %}{% include "partials/benefits.html" %}{% endif %}
+{% if include_calendar_panel %}
+<div id="calendar-panel" hx-swap-oob="innerHTML">
+  {% with details=calendar_details, selected=selected_day, month_key=calendar_month_key, next_url=current_url %}
+    {% include "partials/calendar_panel.html" %}
+  {% endwith %}
+</div>
+{% endif %}
+<div id="toasts" class="toasts" hx-swap-oob="innerHTML">
+  {% if toast %}
+    <div class="toast toast--{{ toast.kind|default('success') }}" data-autohide>
+      <span class="toast__text">{{ toast.message }}</span>
+      <button type="button" class="toast__close" data-toast-close aria-label="Закрыть">×</button>
+    </div>
+  {% endif %}
+</div>

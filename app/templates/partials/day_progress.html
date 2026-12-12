@@ -1,0 +1,30 @@
+{% import "macros/icons.html" as ui %}
+<section id="day-progress" class="card card--pad summary-card"
+         {% if oob_day_progress %}hx-swap-oob="outerHTML"{% endif %}
+         aria-labelledby="day-progress-title">
+  <div class="row row--between row--wrap" style="gap:8px;">
+    <h2 class="card__title" id="day-progress-title">Прогресс дня</h2>
+    <span class="chip {% if percent >= 100 and expected > 0 %}chip--success{% elif done > 0 %}chip--primary{% endif %}">{{ percent }}%</span>
+  </div>
+
+  <div class="day-progress__numbers">
+    <div>
+      <div class="day-progress__value">{{ done }}<small> из {{ expected }}</small></div>
+      <div class="caption muted">Выполнено {{ done }} из {{ expected }}</div>
+    </div>
+    <div class="caption muted">запланировано на дату</div>
+  </div>
+
+  <div class="progress{% if percent >= 100 and expected > 0 %} progress--success{% endif %}"
+       role="progressbar" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100"
+       aria-label="Выполнено {{ done }} из {{ expected }}">
+    <div class="progress__bar" style="width: {{ percent }}%;"></div>
+  </div>
+
+  {% if all_done %}
+    <div class="insight insight--success" role="status">
+      <span class="insight__icon" aria-hidden="true">{{ ui.icon("check-circle", 18) }}</span>
+      <span>Все привычки выполнены. Отличный день!</span>
+    </div>
+  {% endif %}
+</section>

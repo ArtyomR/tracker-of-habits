@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% import "macros/icons.html" as ui %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1 class="page-title">Привычки</h1>
+    <p class="page-subtitle">Все привычки, серии и остаток пропусков в одном месте.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn--primary" href="/habits/new">
+      {{ ui.icon("plus", 18) }}<span>Новая привычка</span>
+    </a>
+  </div>
+</section>
+
+{% set cat_query = ('&category=' ~ category_id) if category_id else '' %}
+<section class="card card--pad" style="margin-bottom:16px;" aria-label="Фильтры привычек">
+  <div class="row row--between row--wrap" style="gap:12px;">
+    <div class="segmented" role="group" aria-label="Фильтр по статусу">
+      <a class="segmented__item{% if status_filter == 'active' %} is-active{% endif %}" href="/habits?status=active{{ cat_query }}"{% if status_filter == 'active' %} aria-current="page"{% endif %}>Активные</a>
+      <a class="segmented__item{% if status_filter == 'archived' %} is-active{% endif %}" href="/habits?status=archived{{ cat_query }}"{% if status_filter == 'archived' %} aria-current="page"{% endif %}>Архив</a>
+      <a class="segmented__item{% if status_filter == 'all' %} is-active{% endif %}" href="/habits?status=all{{ cat_query }}"{% if status_filter == 'all' %} aria-current="page"{% endif %}>Все</a>
+    </div>
+
+    <form class="row row--wrap" method="get" action="/habits" style="gap:8px;">
+      <input type="hidden" name="status" value="{{ status_filter }}">
+      <label class="sr-only" for="habit-category-filter">Категория</label>
+      <select class="select" id="habit-category-filter" name="category" style="min-width:200px; max-width:320px;" onchange="this.form.submit()">
+        <option value="">Все категории</option>
+        {% for cat in categories %}
+        <option value="{{ cat.id }}"{% if category_id == cat.id %} selected{% endif %}>{{ cat.icon }} {{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn--secondary btn--sm" type="submit">Применить</button>
+      {% if category_id %}
+      <a class="btn btn--ghost btn--sm" href="/habits?status={{ status_filter }}">Сбросить</a>
+      {% endif %}
+    </form>
+  </div>
+</section>
+
+{% if cards %}
+<div class="grid grid--2">
+  {% for card in cards %}
+  {% set habit = card.habit %}
+  <article class="card card--pad{% if habit.is_archived %} is-archived{% endif %}"{% if habit.is_archived %} style="opacity:.72;"{% endif %} data-habit-id="{{ habit.id }}">
+    <div class="row row--between" style="align-items:flex-start; gap:12px;">
+      <div class="row" style="align-items:flex-start; gap:12px; min-width:0;">
+        <span class="habit-row__icon" style="width:46px; height:46px; background: {{ habit.soft_color }}; color: {{ habit.color }};" aria-hidden="true">{{ habit.icon }}</span>
+        <div style="min-width:0; padding-top:1px;">
+          <h2 style="font-size:16px; font-weight:650; line-height:1.3; overflow-wrap:anywhere;">{{ habit.name }}</h2>
+          <div class="row row--wrap" style="gap:6px; margin-top:6px;">
+            {% if card.category %}
+            <a class="chip" href="/habits?status={{ status_filter }}&category={{ card.category.id }}" style="background: {{ card.category.soft_color }}; color: {{ card.category.color }};">{{ card.category.icon }} {{ card.category.name }}</a>
+            {% else %}
+            <span class="chip">Без категории</span>
+            {% endif %}
+            {% if habit.is_archived %}
+            <span class="badge badge--warning">В архиве</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="menu" style="flex:0 0 auto;">
+        <button class="btn btn--ghost btn--icon" type="button" data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="Действия с привычкой {{ habit.name }}">
+          {{ ui.icon("dots", 20) }}
+        </button>
+        <div class="menu__panel" role="menu">
+          <a class="menu__item" role="menuitem" href="/habits/{{ habit.id }}/edit?next={{ current_url|urlencode }}">
+            {{ ui.icon("edit", 16) }}<span>Редактировать</span>
+          </a>
+          {% if habit.is_archived %}
+          <form method="post" action="/habits/{{ habit.id }}/unarchive">
+            <input type="hidden" name="next" value="{{ current_url }}">
+            <button class="menu__item" type="submit" role="menuitem">
+              {{ ui.icon("restore", 16) }}<span>Вернуть</span>
+            </button>
+          </form>
+          {% else %}
+          <form method="post" action="/habits/{{ habit.id }}/archive">
+            <input type="hidden" name="next" value="{{ current_url }}">
+            <button class="menu__item" type="submit" role="menuitem">
+              {{ ui.icon("archive", 16) }}<span>В архив</span>
+            </button>
+          </form>
+          {% endif %}
+          <form method="post" action="/habits/{{ habit.id }}/delete" data-confirm="Удалить привычку „{{ habit.name }}“? Отметки тоже удалятся. Действие необратимо">
+            <input type="hidden" name="next" value="{{ current_url }}">
+            <button class="menu__item menu__item--danger" type="submit" role="menuitem">
+              {{ ui.icon("trash", 16) }}<span>Удалить</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row--wrap" style="gap:6px; margin-top:10px;">
+      <span class="chip">{{ habit.schedule_label }}</span>
+      <span class="chip">{{ habit.goal_label }}</span>
+      {% if habit.reminder_time %}
+      <span class="chip">{{ ui.icon("clock", 14) }} {{ habit.reminder_label }}</span>
+      {% endif %}
+    </div>
+
+    <div class="row" style="gap:8px; align-items:center; margin-top:14px;">
+      <span style="font-size:30px; font-weight:750; line-height:1; letter-spacing:-.03em; color: var(--fire);">{{ card.current_streak }}</span>
+      <span style="display:inline-flex; color: var(--fire);" aria-hidden="true">{{ ui.icon("fire", 22) }}</span>
+      <span class="small muted">{{ card.streak_label }}</span>
+    </div>
+
+    <div style="margin-top:12px;">
+      <div class="row row--between" style="gap:8px; font-size:12px; color: var(--muted); margin-bottom:6px;">
+        <span>{{ card.week_text }}</span>
+        <span>{{ card.week_percent }}%</span>
+      </div>
+      <div class="progress progress--sm{% if card.week_percent >= 100 %} progress--success{% endif %}" role="progressbar" aria-valuenow="{{ card.week_percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс недели">
+        <div class="progress__bar" style="width: {{ card.week_percent }}%;"></div>
+      </div>
+    </div>
+
+    <div class="row row--wrap" style="gap:6px; margin-top:12px;">
+      <span class="chip {% if card.skips_left == 0 %}chip--danger{% else %}chip--primary{% endif %}">
+        {{ ui.icon("skip", 14) }}
+        Осталось {{ card.skips_left }} {{ card.skips_word }} в этом месяце
+      </span>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    {% if status_filter == 'archived' %}
+    <div class="empty-state__icon" aria-hidden="true">🗂️</div>
+    <div class="empty-state__title">В архиве пока пусто</div>
+    <p class="empty-state__text">Сюда попадают привычки, которые вы убрали из активных. История отметок сохраняется.</p>
+    <a class="btn btn--secondary" href="/habits">К активным привычкам</a>
+    {% elif category_id %}
+    <div class="empty-state__icon" aria-hidden="true">🔎</div>
+    <div class="empty-state__title">В этой категории пока нет привычек</div>
+    <p class="empty-state__text">Попробуйте выбрать другую категорию или добавьте новую привычку.</p>
+    <div class="row row--wrap" style="gap:8px; justify-content:center;">
+      <a class="btn btn--secondary" href="/habits?status={{ status_filter }}">Все категории</a>
+      <a class="btn btn--primary" href="/habits/new">{{ ui.icon("plus", 18) }}<span>Новая привычка</span></a>
+    </div>
+    {% else %}
+    <div class="empty-state__icon" aria-hidden="true">🌱</div>
+    <div class="empty-state__title">Пока нет привычек</div>
+    <p class="empty-state__text">Добавьте первую — и начнём.</p>
+    <a class="btn btn--primary" href="/habits/new">{{ ui.icon("plus", 18) }}<span>Новая привычка</span></a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

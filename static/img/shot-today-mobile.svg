@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" width="360" height="740" role="img" aria-label="Экран Сегодня на смартфоне">
+  <defs>
+    <style>
+      .t { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    </style>
+    <linearGradient id="progM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4F46E5"/>
+      <stop offset="100%" style="stop-color:#818CF8"/>
+    </linearGradient>
+    <filter id="sM" x="-3%" y="-3%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#101828" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="360" height="740" rx="28" fill="#F6F7FB"/>
+  <rect x="1" y="1" width="358" height="738" rx="27" fill="none" stroke="#E5E7EB"/>
+
+  <!-- Status/header bar -->
+  <rect x="0" y="0" width="360" height="72" rx="28" fill="#FFFFFF"/>
+  <rect x="0" y="44" width="360" height="28" fill="#FFFFFF"/>
+  <line x1="0" y1="72" x2="360" y2="72" stroke="#E5E7EB"/>
+  <!-- brand -->
+  <rect x="20" y="24" width="28" height="28" rx="8" fill="#EEF2FF"/>
+  <path d="M28 39l3.2 3.2L39 33.5" stroke="#4F46E5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="56" y="43" class="t" font-size="14" font-weight="700" fill="#111827">Трекер привычек</text>
+  <!-- theme icon -->
+  <circle cx="326" cy="38" r="14" fill="#F1F3F9"/>
+  <circle cx="326" cy="38" r="4.5" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+  <path d="M326 30v2M326 44v2M318 38h2M332 38h2" stroke="#6B7280" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Greeting -->
+  <text x="20" y="112" class="t" font-size="26" font-weight="700" fill="#111827">Добрый день!</text>
+  <text x="20" y="136" class="t" font-size="13" fill="#6B7280">Суббота, 12 декабря 2026</text>
+
+  <!-- Progress card -->
+  <g filter="url(#sM)">
+    <rect x="16" y="154" width="328" height="108" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <text x="32" y="182" class="t" font-size="14" font-weight="700" fill="#111827">Прогресс дня</text>
+  <text x="328" y="182" class="t" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="end">43%</text>
+  <text x="32" y="216" class="t" font-size="30" font-weight="750" fill="#111827">3</text>
+  <text x="53" y="216" class="t" font-size="15" font-weight="500" fill="#6B7280"> из 7 привычек</text>
+  <rect x="32" y="232" width="296" height="10" rx="5" fill="#F1F3F9"/>
+  <rect x="32" y="232" width="127" height="10" rx="5" fill="url(#progM)"/>
+
+  <!-- Section label -->
+  <text x="20" y="292" class="t" font-size="16" font-weight="700" fill="#111827">Привычки на сегодня</text>
+
+  <!-- Habit rows -->
+  <!-- Row 1 -->
+  <g filter="url(#sM)">
+    <rect x="16" y="306" width="328" height="62" rx="14" fill="#ECFDF5" stroke="#BBF7D0"/>
+  </g>
+  <rect x="30" y="319" width="36" height="36" rx="11" fill="#EEF2FF"/>
+  <text x="48" y="343" class="t" font-size="18" text-anchor="middle">📚</text>
+  <text x="76" y="333" class="t" font-size="14" font-weight="600" fill="#6B7280">Чтение</text>
+  <text x="76" y="351" class="t" font-size="11" fill="#6B7280">30 страниц · 🔥 8 дней</text>
+  <rect x="298" y="322" width="30" height="30" rx="9" fill="#16A34A"/>
+  <path d="M306 337l4 4 9-9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Row 2 -->
+  <g filter="url(#sM)">
+    <rect x="16" y="376" width="328" height="62" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <rect x="30" y="389" width="36" height="36" rx="11" fill="#ECFEFF"/>
+  <text x="48" y="413" class="t" font-size="18" text-anchor="middle">💧</text>
+  <text x="76" y="403" class="t" font-size="14" font-weight="600" fill="#111827">Вода</text>
+  <text x="76" y="421" class="t" font-size="11" fill="#6B7280">6 из 9 стаканов</text>
+  <rect x="272" y="391" width="56" height="30" rx="9" fill="#EEF2FF"/>
+  <text x="300" y="411" class="t" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="middle">6 / 9</text>
+
+  <!-- Row 3 -->
+  <g filter="url(#sM)">
+    <rect x="16" y="446" width="328" height="62" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  </g>
+  <rect x="30" y="459" width="36" height="36" rx="11" fill="#FFF7ED"/>
+  <text x="48" y="483" class="t" font-size="18" text-anchor="middle">🏃</text>
+  <text x="76" y="473" class="t" font-size="14" font-weight="600" fill="#111827">Зарядка</text>
+  <text x="76" y="491" class="t" font-size="11" fill="#6B7280">Пн, Ср, Пт</text>
+  <rect x="298" y="462" width="30" height="30" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.8"/>
+
+  <!-- Row 4 -->
+  <g filter="url(#sM)">
+    <rect x="16" y="516" width="328" height="62" rx="14" fill="#ECFDF5" stroke="#BBF7D0"/>
+  </g>
+  <rect x="30" y="529" width="36" height="36" rx="11" fill="#F5F3FF"/>
+  <text x="48" y="553" class="t" font-size="18" text-anchor="middle">🧘</text>
+  <text x="76" y="543" class="t" font-size="14" font-weight="600" fill="#6B7280">Медитация</text>
+  <text x="76" y="561" class="t" font-size="11" fill="#6B7280">Ежедневно · 🔥 5</text>
+  <rect x="298" y="532" width="30" height="30" rx="9" fill="#16A34A"/>
+  <path d="M306 547l4 4 9-9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Row 5 -->
+  <g filter="url(#sM)">
+    <rect x="16" y="586" width="328" height="62" rx="14" fill="#ECFDF5" stroke="#BBF7D0"/>
+  </g>
+  <rect x="30" y="599" width="36" height="36" rx="11" fill="#FFF1F2"/>
+  <text x="48" y="623" class="t" font-size="18" text-anchor="middle">📓</text>
+  <text x="76" y="613" class="t" font-size="14" font-weight="600" fill="#6B7280">Дневник</text>
+  <text x="76" y="631" class="t" font-size="11" fill="#6B7280">Ежедневно · 🔥 30 дней</text>
+  <rect x="298" y="602" width="30" height="30" rx="9" fill="#16A34A"/>
+  <path d="M306 617l4 4 9-9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- FAB -->
+  <circle cx="312" cy="640" r="26" fill="#4F46E5" filter="url(#sM)"/>
+  <path d="M312 631v18M303 640h18" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Tab bar -->
+  <rect x="0" y="674" width="360" height="66" fill="#FFFFFF"/>
+  <line x1="0" y1="674" x2="360" y2="674" stroke="#E5E7EB"/>
+  <!-- Today active -->
+  <rect x="18" y="682" width="72" height="44" rx="10" fill="#EEF2FF"/>
+  <circle cx="54" cy="698" r="6" fill="none" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="54" cy="698" r="2" fill="#4F46E5"/>
+  <text x="54" y="719" class="t" font-size="9" font-weight="600" fill="#4F46E5" text-anchor="middle">Сегодня</text>
+  <!-- Habits -->
+  <polyline points="136,699 139,702 146,695" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M149 697v7a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h8" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="142" y="719" class="t" font-size="9" font-weight="600" fill="#9CA3AF" text-anchor="middle">Привычки</text>
+  <!-- Calendar -->
+  <rect x="218" y="690" width="18" height="15" rx="2" fill="none" stroke="#9CA3AF" stroke-width="1.5"/>
+  <path d="M222 688v4M232 688v4M218 696h18" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="227" y="719" class="t" font-size="9" font-weight="600" fill="#9CA3AF" text-anchor="middle">Календарь</text>
+  <!-- Stats -->
+  <path d="M300 706v-8M306 706v-14M312 706v-10" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="306" y="719" class="t" font-size="9" font-weight="600" fill="#9CA3AF" text-anchor="middle">Статистика</text>
+
+  <!-- Bottom safe area hint -->
+  <rect x="140" y="730" width="80" height="4" rx="2" fill="#D1D5DB"/>
+</svg>

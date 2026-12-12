@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Структура</p>
+    <h1 class="page-title">Категории</h1>
+    <p class="page-subtitle">Группируйте привычки по смыслу — так их проще находить и держать в балансе.</p>
+  </div>
+  <div class="page-head__actions">
+    <a class="btn btn--primary" href="/categories/new">
+      {{ ui.icon("plus", 18) }}<span>Новая категория</span>
+    </a>
+  </div>
+</section>
+
+{% if items %}
+<div class="grid grid--3">
+  {% for item in items %}
+  {% set cat = item.category %}
+  <article class="card card--pad">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+      <a href="/habits?category={{ cat.id }}" style="display:flex; align-items:flex-start; gap:14px; min-width:0; flex:1; color:inherit; text-decoration:none;">
+        <span style="width:52px; height:52px; border-radius:16px; display:inline-flex; align-items:center; justify-content:center; font-size:24px; flex:0 0 auto; background: {{ cat.soft_color }}; color: {{ cat.color }};" aria-hidden="true">{{ cat.icon }}</span>
+        <span style="min-width:0; padding-top:2px;">
+          <span style="display:block; font-size:17px; font-weight:700; line-height:1.25; word-wrap:break-word;">{{ cat.name }}</span>
+          <span class="muted" style="display:block; margin-top:4px; font-size:14px;">{{ item.active_habits }} {{ item.habits_label }}</span>
+        </span>
+      </a>
+      <a class="btn btn--ghost btn--icon" href="/categories/{{ cat.id }}/edit" aria-label="Редактировать категорию {{ cat.name }}" title="Редактировать">
+        {{ ui.icon("edit", 18) }}
+      </a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state card">
+  <div class="empty-state__icon">📁</div>
+  <div class="empty-state__title">Категорий пока нет</div>
+  <p class="empty-state__text">Создайте первую категорию, чтобы сгруппировать привычки.</p>
+  <a class="btn btn--primary" href="/categories/new">{{ ui.icon("plus", 18) }}<span>Новая категория</span></a>
+</div>
+{% endif %}
+{% endblock %}

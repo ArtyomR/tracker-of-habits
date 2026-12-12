@@ -1,0 +1,66 @@
+{% macro icon(name, size=20, cls="") -%}
+<svg class="icon {{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if name == "today" or name == "sun" -%}
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+{%- elif name == "habits" -%}
+<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+{%- elif name == "categories" -%}
+<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+{%- elif name == "calendar" -%}
+<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>
+{%- elif name == "stats" -%}
+<path d="M6 20V10M12 20V4M18 20v-7"/>
+{%- elif name == "plus" -%}
+<path d="M12 5v14M5 12h14"/>
+{%- elif name == "menu" -%}
+<path d="M3 6h18M3 12h18M3 18h18"/>
+{%- elif name == "close" -%}
+<path d="M18 6 6 18M6 6l12 12"/>
+{%- elif name == "moon" -%}
+<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+{%- elif name == "chevron-left" -%}
+<path d="m15 18-6-6 6-6"/>
+{%- elif name == "chevron-right" -%}
+<path d="m9 18 6-6-6-6"/>
+{%- elif name == "chevron-down" -%}
+<path d="m6 9 6 6 6-6"/>
+{%- elif name == "dots" -%}
+<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+{%- elif name == "fire" -%}
+<path d="M12 2.5c.9 2.6 3.2 4 3.2 6.4 0 1.3-.6 2.3-1.6 3.1.2-1.4-.4-2.8-1.7-3.9.2 2.4-1.3 3.4-2.3 4.7-.6.8-.9 1.7-.9 2.7A4.9 4.9 0 0 0 13.6 20a5.4 5.4 0 0 0 5.4-5.4c0-4.3-4.6-6.3-7-12.1Z"/>
+{%- elif name == "check" -%}
+<path d="m5 13 4 4L19 7"/>
+{%- elif name == "check-circle" -%}
+<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>
+{%- elif name == "skip" -%}
+<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>
+{%- elif name == "trash" -%}
+<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/>
+{%- elif name == "edit" -%}
+<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+{%- elif name == "archive" -%}
+<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>
+{%- elif name == "restore" -%}
+<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+{%- elif name == "trend" -%}
+<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>
+{%- elif name == "clock" -%}
+<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+{%- elif name == "user" -%}
+<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>
+{%- elif name == "arrow-right" -%}
+<path d="M4 12h16M14 6l6 6-6 6"/>
+{%- elif name == "sparkles" -%}
+<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{% macro brand_mark(size=36) -%}
+<span class="brand-mark" style="--size:{{ size }}px" aria-hidden="true">
+  <svg viewBox="0 0 32 32" width="{{ size }}" height="{{ size }}" fill="none">
+    <rect width="32" height="32" rx="9" fill="currentColor" opacity="0.14"/>
+    <path d="M9 17.2l4.2 4.2L23 10.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</span>
+{%- endmacro %}

@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+{% import "macros/icons.html" as ui %}
+
+{% block body_class %}landing{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="/static/css/landing.css">
+{% endblock %}
+
+{% block shell %}
+  <header class="landing-header">
+    <div class="landing-container landing-header__inner">
+      <a class="brand" href="/" aria-label="Трекер привычек — на главную">
+        {{ ui.brand_mark(36) }}
+        <span class="brand__text">
+          <span class="brand__name">Трекер привычек</span>
+          <span class="brand__caption">личный трекер</span>
+        </span>
+      </a>
+
+      <nav class="landing-nav" aria-label="Разделы лендинга">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как это работает</a>
+        <a href="#stats">Статистика</a>
+      </nav>
+
+      <div class="landing-header__actions">
+        <a class="btn btn--primary btn--sm" href="/today">Открыть трекер</a>
+        <button class="theme-toggle theme-toggle--icon" type="button" data-theme-toggle aria-label="Переключить тему">
+          <span class="theme-toggle__sun">{{ ui.icon("sun", 20) }}</span>
+          <span class="theme-toggle__moon">{{ ui.icon("moon", 20) }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="landing-container hero__inner">
+        <div class="hero__content">
+          <p class="hero__badge">
+            {{ ui.icon("sparkles", 14) }}
+            <span>Личный трекер · без регистрации</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">Дисциплина начинается с одной привычки</h1>
+          <p class="hero__text">Личный трекер, который помогает не срываться: отмечайте выполнение, держите серию и видьте реальную пользу от каждого дня.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="/today">
+              Открыть трекер
+              {{ ui.icon("arrow-right", 18) }}
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#how">Как это работает</a>
+          </div>
+          <div class="hero__note" aria-label="Коротко о трекере">
+            <span>{{ ui.icon("check", 14) }} Бесплатно и локально</span>
+            <span>{{ ui.icon("check", 14) }} Удобно на телефоне</span>
+            <span>{{ ui.icon("check", 14) }} Светлая и тёмная тема</span>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="browser-frame">
+            <div class="browser-frame__bar">
+              <span class="browser-frame__dot"></span>
+              <span class="browser-frame__dot"></span>
+              <span class="browser-frame__dot"></span>
+              <div class="browser-frame__url">tracker.app/today</div>
+            </div>
+            <div class="browser-frame__body">
+              <div class="mock-dashboard">
+                <div class="mock-app-head">
+                  <div>
+                    <div class="mock-app-head__greeting">Добрый день!</div>
+                    <div class="mock-app-head__date">Суббота, 12 декабря 2026</div>
+                  </div>
+                  <div class="mock-app-head__progress">
+                    <span class="mock-app-head__progress-label">Прогресс</span>
+                    <span class="mock-app-head__progress-value">3 из 7</span>
+                  </div>
+                </div>
+                <div class="mock-progress">
+                  <div class="mock-progress__bar" style="width:43%"></div>
+                </div>
+
+                <div class="mock-row">
+                  <span class="mock-row__icon" style="background:#EEF2FF;color:#6366F1;">📚</span>
+                  <div class="mock-row__lines">
+                    <span class="mock-line mock-line--title" style="width:52%;">Чтение</span>
+                    <span class="mock-line mock-line--meta" style="width:44%;">30 страниц · 🔥 8 дней</span>
+                  </div>
+                  <span class="mock-check is-done">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+                  </span>
+                </div>
+
+                <div class="mock-row">
+                  <span class="mock-row__icon" style="background:#ECFEFF;color:#0EA5E9;">💧</span>
+                  <div class="mock-row__lines">
+                    <span class="mock-line mock-line--title" style="width:34%;">Вода</span>
+                    <span class="mock-line mock-line--meta" style="width:48%;">6 из 9 стаканов</span>
+                  </div>
+                  <span class="mock-pill">6 / 9</span>
+                </div>
+
+                <div class="mock-row">
+                  <span class="mock-row__icon" style="background:#FFF7ED;color:#F97316;">🏃</span>
+                  <div class="mock-row__lines">
+                    <span class="mock-line mock-line--title" style="width:40%;">Зарядка</span>
+                    <span class="mock-line mock-line--meta" style="width:38%;">Пн, Ср, Пт</span>
+                  </div>
+                  <span class="mock-check"></span>
+                </div>
+
+                <div class="mock-row">
+                  <span class="mock-row__icon" style="background:#F5F3FF;color:#8B5CF6;">🧘</span>
+                  <div class="mock-row__lines">
+                    <span class="mock-line mock-line--title" style="width:46%;">Медитация</span>
+                    <span class="mock-line mock-line--meta" style="width:36%;">Ежедневно · 🔥 5</span>
+                  </div>
+                  <span class="mock-check is-done">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+                  </span>
+                </div>
+
+                <div class="mock-row">
+                  <span class="mock-row__icon" style="background:#ECFDF5;color:#10B981;">🌿</span>
+                  <div class="mock-row__lines">
+                    <span class="mock-line mock-line--title" style="width:56%;">Без соцсетей</span>
+                    <span class="mock-line mock-line--meta" style="width:42%;">45 минут в день</span>
+                  </div>
+                  <span class="mock-check"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card">
+            <span class="float-card__fire">🔥</span>
+            <span>30 дней подряд</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="landing-section" id="how" aria-labelledby="how-title">
+      <div class="landing-container">
+        <p class="section-label">Как это работает</p>
+        <h2 class="landing-title" id="how-title">Три шага к устойчивой привычке</h2>
+        <p class="landing-subtitle">Без сложных настроек и перегруза. Только то, что помогает держать ритм.</p>
+
+        <div class="steps">
+          <article class="card step">
+            <div class="step__num">1</div>
+            <h3 class="step__title">Добавьте привычку</h3>
+            <p class="step__text">Название, иконка, расписание и цель. Например, 30 страниц в день.</p>
+          </article>
+          <article class="card step">
+            <div class="step__num">2</div>
+            <h3 class="step__title">Отмечайте каждый день</h3>
+            <p class="step__text">Один клик или значение — и день засчитан. Можно исправить прошлые дни.</p>
+          </article>
+          <article class="card step">
+            <div class="step__num">3</div>
+            <h3 class="step__title">Смотрите прогресс</h3>
+            <p class="step__text">Серии, проценты, тепловая карта и статистика в виде пользы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Возможности -->
+    <section class="landing-section landing-section--alt" id="features" aria-labelledby="features-title">
+      <div class="landing-container">
+        <p class="section-label">Возможности</p>
+        <h2 class="landing-title" id="features-title">Всё нужное — в одном трекере</h2>
+        <p class="landing-subtitle">Простые инструменты, которые помогают видеть усилия и не терять мотивацию.</p>
+
+        <div class="feature-grid">
+          <article class="card feature">
+            <div class="feature__icon">{{ ui.icon("today", 20) }}</div>
+            <h3 class="feature__title">Дашборд на сегодня</h3>
+            <p class="feature__text">Все привычки дня, прогресс и мягкие напоминания.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature__icon">{{ ui.icon("fire", 20) }}</div>
+            <h3 class="feature__title">Серии и пропуски</h3>
+            <p class="feature__text">Держите streak и используйте поблажки без чувства вины.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature__icon">{{ ui.icon("calendar", 20) }}</div>
+            <h3 class="feature__title">Гибкие расписания</h3>
+            <p class="feature__text">Ежедневно, по дням недели или N раз в неделю.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature__icon">{{ ui.icon("categories", 20) }}</div>
+            <h3 class="feature__title">Календарь-теплокарта</h3>
+            <p class="feature__text">Видно, где вы молодец, а где стоит подтянуться.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature__icon">{{ ui.icon("stats", 20) }}</div>
+            <h3 class="feature__title">Статистика</h3>
+            <p class="feature__text">Лучшие серии, проценты, графики и достижения.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature__icon">{{ ui.icon("moon", 20) }}</div>
+            <h3 class="feature__title">Светлая и тёмная тема</h3>
+            <p class="feature__text">Комфортно в любое время суток.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Пример дашборда -->
+    <section class="landing-section" id="stats" aria-labelledby="stats-title">
+      <div class="landing-container">
+        <p class="section-label">Пример дашборда</p>
+        <h2 class="landing-title" id="stats-title">Понятно с первого взгляда</h2>
+        <p class="landing-subtitle">Сегодняшний план, мобильный вид и статистика — наглядно и без лишнего шума.</p>
+
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot__frame">
+              <img src="/static/img/shot-today-desktop.svg" alt="Экран «Сегодня» на десктопе: список привычек, прогресс дня и карточки пользы" width="1200" height="760" loading="lazy">
+            </div>
+            <figcaption class="shot__caption">Сегодня на десктопе</figcaption>
+          </figure>
+
+          <figure class="shot shot--phone">
+            <div class="shot__frame">
+              <img src="/static/img/shot-today-mobile.svg" alt="Экран «Сегодня» на смартфоне: привычки дня и прогресс в мобильном интерфейсе" width="360" height="740" loading="lazy">
+            </div>
+            <figcaption class="shot__caption">Сегодня на смартфоне</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__frame">
+              <img src="/static/img/shot-stats.svg" alt="Экран статистики: показатели, график активности и теплокарта" width="1200" height="760" loading="lazy">
+            </div>
+            <figcaption class="shot__caption">Статистика</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="landing-section landing-section--alt" aria-labelledby="benefits-title">
+      <div class="landing-container">
+        <p class="section-label">Почему это удобно</p>
+        <h2 class="landing-title" id="benefits-title">Трекер, который поддерживает</h2>
+        <p class="landing-subtitle">Меньше давления — больше устойчивого прогресса.</p>
+
+        <div class="benefits">
+          <article class="card benefit">
+            <div class="feature__icon">{{ ui.icon("check-circle", 20) }}</div>
+            <h3 class="benefit__title">Без давления</h3>
+            <p class="benefit__text">Пропуски заложены в систему: иногда можно дать себе поблажку.</p>
+          </article>
+          <article class="card benefit">
+            <div class="feature__icon">{{ ui.icon("trend", 20) }}</div>
+            <h3 class="benefit__title">Польза в цифрах</h3>
+            <p class="benefit__text">320 страниц — это две книги, а 500 минут — восемь часов свободы.</p>
+          </article>
+          <article class="card benefit">
+            <div class="feature__icon">{{ ui.icon("today", 20) }}</div>
+            <h3 class="benefit__title">Всё под рукой</h3>
+            <p class="benefit__text">Одинаково удобно на смартфоне и десктопе.</p>
+          </article>
+          <article class="card benefit">
+            <div class="feature__icon">{{ ui.icon("user", 20) }}</div>
+            <h3 class="benefit__title">Только для себя</h3>
+            <p class="benefit__text">Без регистрации, рейтингов и чужих глаз.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Личный блок -->
+    <section class="landing-section" aria-labelledby="personal-title">
+      <div class="landing-container">
+        <div class="personal-block">
+          <p class="section-label">Личный трекер</p>
+          <h2 class="personal-block__title" id="personal-title">Только вы и ваши привычки</h2>
+          <p class="personal-block__text">Это личный трекер. Здесь нет регистрации и чужих профилей — только вы и ваши привычки. Он создан, чтобы выстроить дисциплину и укрепить полезные привычки.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Финальный CTA -->
+    <section class="cta-block" aria-labelledby="cta-title">
+      <div class="landing-container">
+        <p class="section-label">Начните сегодня</p>
+        <h2 class="landing-title" id="cta-title">Одна привычка — и день уже лучше</h2>
+        <p class="landing-subtitle" style="margin-left:auto;margin-right:auto;">Откройте трекер, добавьте первую привычку и сделайте первый шаг.</p>
+        <div class="hero__actions" style="justify-content:center;">
+          <a class="btn btn--primary btn--lg" href="/today">
+            Открыть трекер
+            {{ ui.icon("arrow-right", 18) }}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="landing-container site-footer__inner">
+      <a class="brand" href="/" aria-label="Трекер привычек — на главную">
+        {{ ui.brand_mark(32) }}
+        <span class="brand__text">
+          <span class="brand__name">Трекер привычек</span>
+        </span>
+      </a>
+
+      <nav class="site-footer__links" aria-label="Разделы трекера">
+        <a href="/today">Сегодня</a>
+        <a href="/habits">Привычки</a>
+        <a href="/calendar">Календарь</a>
+        <a href="/stats">Статистика</a>
+      </nav>
+
+      <div class="row" style="gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <span>© 2026 · Личный проект</span>
+        <button class="theme-toggle theme-toggle--icon" type="button" data-theme-toggle aria-label="Переключить тему">
+          <span class="theme-toggle__sun">{{ ui.icon("sun", 20) }}</span>
+          <span class="theme-toggle__moon">{{ ui.icon("moon", 20) }}</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+{% endblock %}

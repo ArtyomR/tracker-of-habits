@@ -1,0 +1,168 @@
+/* Дополнительные стили лендинга (дополняют app.css) */
+
+/* Якоря с учётом sticky-шапки */
+#how, #features, #stats {
+  scroll-margin-top: 84px;
+}
+
+/* Визуал hero не должен вызывать горизонтальный скролл */
+.hero__visual {
+  max-width: 100%;
+}
+.browser-frame {
+  max-width: 100%;
+}
+.browser-frame__url {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Мокап дашборда в hero */
+.mock-app-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.mock-app-head__greeting {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.mock-app-head__date {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.mock-app-head__progress {
+  text-align: right;
+  flex: 0 0 auto;
+}
+.mock-app-head__progress-label {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mock-app-head__progress-value {
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--text);
+  margin-top: 2px;
+}
+.mock-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.mock-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), #818cf8);
+}
+
+/* Переопределяем .mock-line для текстовых строк (в app.css это декоративный бар) */
+.mock-line.mock-line--title,
+.mock-line.mock-line--meta {
+  height: auto;
+  background: transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: auto;
+  max-width: 100%;
+}
+.mock-line--title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+.mock-line--meta {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.mock-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.mock-check.is-done {
+  background: var(--success);
+  border-color: var(--success);
+}
+.mock-pill {
+  flex: 0 0 auto;
+  min-width: 44px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Скриншоты */
+.shot__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* На мобильном якоря скрыты (app.css уже делает), шапка компактная */
+@media (max-width: 560px) {
+  .landing-header__inner {
+    gap: 10px;
+  }
+  .landing-header__actions .btn--sm {
+    padding: 0 12px;
+    min-height: 40px;
+    font-size: 13px;
+  }
+  .brand__caption {
+    display: none;
+  }
+  .hero__actions .btn {
+    width: 100%;
+  }
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 420px) {
+  .landing-header .brand__name {
+    font-size: 14px;
+  }
+  .float-card {
+    position: static;
+    margin-top: 12px;
+    width: fit-content;
+  }
+}
+
+/* Футер: на узких экранах выравнивание */
+@media (max-width: 700px) {
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-footer__inner .row {
+    justify-content: flex-start;
+  }
+}
