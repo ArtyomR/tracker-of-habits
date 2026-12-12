@@ -1,0 +1,27 @@
+# Render Blueprint для демо «Трекер привычек» (spec.md, разделы 13.3–13.4).
+# Деплой из GitHub: dashboard.render.com → Blueprints → New Blueprint Instance
+# → выбрать репозиторий ArtyomR/tracker-of-habits → Apply.
+#
+# Free-план Render не поддерживает persistent disk: SQLite-файл в /data
+# живёт до следующего редеплоя. Для демо это допустимо (spec, раздел 16.8);
+# после редеплоя демо-данные пересеиваются автоматически (SEED_ON_START).
+services:
+  - type: web
+    name: tracker-of-habits
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_TIMEZONE
+        value: Europe/Moscow
+      - key: SEED_ON_START
+        value: "true"
+      # Токен сброса демо-данных (POST /admin/reset, заголовок X-Demo-Token).
+      # sync: false — значение вводится в дашборде при применении blueprint.
+      - key: DEMO_RESET_TOKEN
+        sync: false
+      # DATABASE_URL наследуется из Dockerfile: sqlite:////data/app.db.
+      # Каталог /data существует в образе и доступен непривилегированному пользователю.
